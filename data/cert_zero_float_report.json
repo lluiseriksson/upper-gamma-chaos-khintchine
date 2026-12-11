@@ -1,0 +1,48 @@
+{
+  "verifier": "Backend B: Pure-Stdlib Exact-Q Zero-Float Verifier",
+  "ast_audit": {
+    "bad_imports": 0,
+    "float_calls": 0,
+    "float_literals": 0,
+    "ast_clean": true
+  },
+  "w_star_exact_q": {
+    "w_star_bracket": [
+      "151499460603/100000000000",
+      "30299892121/20000000000"
+    ],
+    "eta_w_lo_positive": true,
+    "eta_w_hi_negative": true,
+    "h_star_gt_0_229878402": true,
+    "h_star_lt_0_229878403": true
+  },
+  "large_alpha_theorem_exact_q": {
+    "alpha_min": 128,
+    "t0": "11/8",
+    "T": 4,
+    "I_pos_lo_e9": 394434745,
+    "M_128_lo_e9": 12506317,
+    "M_128_gt_1_over_80": true,
+    "alpha_J_lb_gt_1_over_320": true,
+    "alpha_J_lb_e9": 3126579
+  },
+  "theorems_2_3_4_exact_q": {
+    "thm2_amgm_2187_gt_2160": true,
+    "thm2_subcase1_160_over_243e_lt_1_4": true,
+    "thm2_subcase2_8_over_3e_log4_lt_71_100": true,
+    "thm3_astroid_edgeworth_729_gt_648": true,
+    "thm1_exact_polynomial_identity_49_grid": true
+  },
+  "compact_rectangle_tiling_exact_q": {
+    "boxes_path": "/srv/work/pc-main/c67-upper-gamma-khintchine/data/cert_boxes.json",
+    "boxes_sha256": "0d6cb003cd42ba0c8cca6b52ccadebf8923f12cad47dd9c0676d11d47bd4415c",
+    "n_boxes": 15673,
+    "n_alpha_slabs": 1063,
+    "exact_area": "255/4",
+    "expected_area": "255/4",
+    "zero_gaps_zero_overlaps_exact_q": true,
+    "min_lb_norm_ge_0_005": true,
+    "min_lb_raw_ge_0_0025": true
+  },
+  "ALL_PASSED": true
+}

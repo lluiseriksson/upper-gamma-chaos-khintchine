@@ -1,0 +1,1188 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\emergencystretch=1.5em
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \put(10mm,-148.5mm){\makebox(0,0){\rotatebox{90}{\scriptsize\sffamily\textcolor{black!55}{AIRR.SCIENCE\enspace|\enspace ARR-2026-19R9ENGD2X81HR2E\enspace|\enspace v1\enspace|\enspace 2026-12-11\enspace|\enspace https://airr.science/papers/ARR-2026-19R9ENGD2X81HR2E/}}}}%
+  \fi
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\sinc}{\operatorname{sinc}}
+
+\title{\textbf{Complete Resolution of Bartczak--Nayar--Zwara Question~6:\\
+Sharp $L^p$--$L^2$ Moment Inequalities for Centered Gamma Sums\\
+and Degree-$2$ Gaussian Chaos for All $p > 2$}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X_{\alpha,1},\dots,X_{\alpha,n}$ be independent copies of the standardized centered Gamma random variable $X_\alpha = (G_\alpha - \alpha)/\sqrt{\alpha}$, where $G_\alpha \sim \mathrm{Gamma}(\alpha, 1)$ has shape parameter $\alpha > 0$, and set $S_\alpha(a) = \sum_{i=1}^n a_i X_{\alpha,i}$ for $a = (a_1,\dots,a_n) \in S^{n-1}$. Question~6 of Bartczak, Nayar, and Zwara (\emph{IEEE Trans.\ Inform.\ Theory}, 2021) asks whether the rank-one vector $e_1 = (1,0,\dots,0)$ maximizes $\E|S_{1/2}(a)|^p$ over $a \in S^{n-1}$ for every $p > 2$---equivalently, whether $\E|\langle G, M G\rangle - \tr M|^p \le \|M\|_F^p\,\E|g^2 - 1|^p$ holds for every real symmetric matrix $M$ and standard Gaussian vector $G$. Recently, Pang (\texttt{arXiv:2609.05914}, September 2026) resolved the range $p \ge 4$ for $\alpha = 1/2$ via a bilateral Gamma-difference envelope $Z_\delta$, while explicitly leaving the intermediate regime $2 < p < 4$ and general shape parameters $\alpha > 0$ open.
+
+We prove that Pang's bilateral envelope $Z_\delta^{(\alpha)}$ provably fails to be maximized at $\delta = 1$ for every $p \in (2,4)$ and every $\alpha > 0$, and we resolve the full problem across all $p > 2$ by combining four new ingredients:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+\item \textbf{Complete resolution of $2 < p < 4$ and the logarithmic endpoint $p = 2^+$ for all $\alpha \ge 1/2$ (Theorem~\ref{thm:main-2-4}).} Using a Gaussian-subtracted Fourier representation, a dimension-free one-coordinate peeled modulus--phase envelope with exact two-sided modulus sandwich, and a Nazarov--Podkorytov truncated-integrand $p$-elimination at the universal dyadic threshold $t_0 = 11/8$, we prove $\E|S_\alpha(a)|^p \le \E|X_\alpha|^p$ for all $p \in (2,4)$ and $\E[S_\alpha(a)^2 \log|S_\alpha(a)|] \le \E[X_\alpha^2 \log|X_\alpha|]$ for all $\alpha \ge 1/2$, together with a global dimension-free quantitative rank-one stability deficit with explicit constant $c_0 = 1/500$ (supported by a certified minimum $\alpha\mathcal{J}_{11/8} \ge 0.00250068$, a $25\%$ buffer above $c_0$). The large-shape regime $\alpha \ge 128$ is proved analytically via an exact algebraic phase-cancellation identity $1 - ((1-x)^{3/2} - x^{3/2})^2 = x(1-x)(3 + 2\sqrt{x(1-x)})$, while the compact rectangle $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$ is certified via a zero-\texttt{libm} hardware directed-rounding C++17 interval partition ($15{,}673$ exact dyadic boxes), cross-checked in $100$-bit \texttt{mpmath.iv} (maximum discrepancy $5.12 \times 10^{-8}$) and an AST-audited pure-$\Q$ sweep-line verifier.
+\item \textbf{Purely analytic resolution for all $p \ge 4$ and all $\alpha > 0$ (Theorem~\ref{thm:main-ge4}).} We extend Pang's $p \ge 4$ theorem to every shape parameter $\alpha > 0$ by introducing a new complete-monotonicity invariant $\{c>0, a>0, a+2b>0\}$ (overcoming Pang's $b > 0 \iff \alpha < 2$ obstruction), an elementary $3$-case AM--GM proof of the $5 < q < 7$ kernel inequality with universal ratio $2/(e\log 4) < 0.531 < 1$ (overcoming Pang's $\alpha \le 1$ obstruction), and a self-contained all-$\alpha$ bilateral Gamma-difference Stein recurrence and induction. Together with Theorem~\ref{thm:main-2-4}, this completely resolves Question~6 for all $p > 2$ across all three Dyson Gaussian chaos ensembles ($\beta \in \{1,2,4\}$; Corollary~\ref{cor:dyson}).
+\item \textbf{Purely analytic Astroid Gamma--Gaussian envelope and Gamma Stein spherical Hessian (Theorems~\ref{thm:astroid} and~\ref{thm:hessian}).} Splitting positive and negative coordinates yields a three-point Lévy--Gaussian jump envelope $Y_{p_+,p_-}^{(\alpha)}$ supported on the astroid $\{p_+^{2/3}+p_-^{2/3} \le 1\}$ that dominates $Z_\delta^{(\alpha)}$ for every $C^2$ convex-second-derivative test function, with strictly increasing fourth cumulant and positive leading-order $p=3$ Edgeworth slope. Independently, a Gamma Stein identity proves strict local spherical Hessian negativity $F''(0) < 0$ at $e_1$ for every $\alpha > 0$ and every $p > 2$.
+\end{enumerate}
+Key algebraic and structural lemmas are additionally formalized in standalone \texttt{Init}-only Lean~4.36.0 ($15$ theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 60E15 (Primary); 26D15, 60G15, 42A38, 65G20 (Secondary).\\
+\textbf{Keywords:} Khintchine inequality, centered Gamma sums, degree-$2$ Gaussian chaos, Bartczak--Nayar--Zwara Question~6, Dyson ensembles, Nazarov--Podkorytov method, Stein's method, interval arithmetic, Lean~4.
+
+%=============================================================================
+\section{Introduction and Main Results}
+%=============================================================================
+
+\subsection{Background: Bartczak--Nayar--Zwara Question~6 and Pang's $p \ge 4$ Theorem}
+
+For any shape parameter $\alpha > 0$, let $G_\alpha \sim \mathrm{Gamma}(\alpha, 1)$ have density $\Gamma(\alpha)^{-1} y^{\alpha-1} e^{-y}\mathbf{1}_{(0,\infty)}(y)$, and define its standardized centered version
+\begin{equation}\label{eq:X-alpha-def}
+  X_\alpha \;:=\; \frac{G_\alpha - \alpha}{\sqrt{\alpha}}, \qquad \E[X_\alpha] = 0, \qquad \E[X_\alpha^2] = 1.
+\end{equation}
+Given independent copies $X_{\alpha,1},\dots,X_{\alpha,n}$ of $X_\alpha$ and a unit vector $a = (a_1,\dots,a_n) \in S^{n-1} := \{a \in \R^n : \sum_{i=1}^n a_i^2 = 1\}$, consider the weighted sum
+\begin{equation}\label{eq:S-alpha-def}
+  S_\alpha(a) \;:=\; \sum_{i=1}^n a_i X_{\alpha,i}.
+\end{equation}
+Three special values of $\alpha$ correspond directly to degree-$2$ homogeneous Gaussian chaos across Dyson's three-fold way~\cite{Dyson1962}:
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item $\alpha = 1/2$ ($\beta = 1$, real symmetric): for a real symmetric $n \times n$ matrix $M$ with eigenvalues $\lambda_1,\dots,\lambda_n$ normalized so $\|M\|_F^2 = \sum \lambda_i^2 = 1$ and $G \sim \mathcal{N}(0, I_n)$ in $\R^n$, spectral diagonalization gives $\frac{1}{\sqrt{2}}(\langle G, M G\rangle - \tr M) \stackrel{d}{=} S_{1/2}(\lambda)$.
+\item $\alpha = 1$ ($\beta = 2$, complex Hermitian): for a complex Hermitian matrix $M$ with $\|M\|_F = 1$ and standard complex Gaussian $G \sim \mathcal{CN}(0, I_n)$ (entries $(g_k + i h_k)/\sqrt{2}$), $\langle G, M G\rangle - \tr M \stackrel{d}{=} S_1(\lambda)$, the centered sum of independent standard exponential random variables.
+\item $\alpha = 2$ ($\beta = 4$, quaternionic self-dual): for a quaternionic self-dual matrix $M$ with $\|M\|_F = 1$ and standard quaternionic Gaussian $G$ in $\HH^n$, $\sqrt{2}(\langle G, M G\rangle - \tr M) \stackrel{d}{=} S_2(\lambda)$.
+\end{itemize}
+
+Sharp $L^p$--$L^2$ Khintchine-type inequalities for $S_\alpha(a)$ ask for the extremal unit vectors $a \in S^{n-1}$ maximizing or minimizing $\E|S_\alpha(a)|^p$ for a given $p > 0$, generalizing classical results for Rademacher sums~\cite{Szarek1976,Haagerup1981,NazarovPodkorytov2000} and complementing non-sharp hypercontractive and Hanson--Wright moment bounds for Gaussian chaos~\cite{Whittle1960,HansonWright1971,Latala2006}. In their study of variance--entropy comparisons for nonnegative Gaussian quadratic forms, Bartczak, Nayar, and Zwara~\cite{BNZ2021} explicitly posed the following problem (Question~6 of~\cite{BNZ2021}):
+\begin{quote}\itshape
+  Is it true that for every $p > 2$ and every real symmetric matrix $M$,
+  \[
+    \bigl(\E|\langle G, M G\rangle - \tr M|^p\bigr)^{1/p} \;\le\; \|M\|_F\, \bigl(\E|g^2 - 1|^p\bigr)^{1/p},
+  \]
+  where $G \sim \mathcal{N}(0, I_n)$ and $g \sim \mathcal{N}(0,1)$?
+\end{quote}
+In terms of~\eqref{eq:S-alpha-def}, this asks whether the rank-one vector $e_1 = (1,0,\dots,0)$ globally maximizes $\E|S_{1/2}(a)|^p$ over $S^{n-1}$ for every $p > 2$. Chasapis, Singh, and Tkocz~\cite{CST2023} studied the closely related entropy and $L^p$ extremals for sums of independent Gamma variables in the regime $0 < p < 2$ and for nonnegative weights, while the upper range $p > 2$ with arbitrary signed coefficients remained open for five years.
+
+In September~2026, Zhekai Pang~\cite{Pang2026} made a major breakthrough by resolving Question~6 for all $p \ge 4$ in the real case $\alpha = 1/2$. Pang's argument proceeds in two stages: first, a $2$-point chord comparison on $[-1,1]$ via compound-Poisson interpolation dominates $S_{1/2}(a)$ in the $4$-convex order (i.e., $\E[f(S_{1/2}(a))] \le \E[f(Z_\delta^{(1/2)})]$ for all $C^2$ functions $f$ with convex $f''$) by a one-parameter bilateral Gamma-difference family $Z_\delta^{(1/2)}$ indexed by the skewness parameter $\delta = \sum_{i=1}^n a_i^3 \in [-1,1]$; second, a complete-monotonicity Fourier argument on $4 < p \le 6$ combined with Forrester's bilateral Gamma Stein identity~\cite{Forrester2024} proves $\E|Z_\delta^{(1/2)}|^p \le \E|Z_1^{(1/2)}|^p$ for all $p \ge 4$. As Pang explicitly noted in~\cite[Section~1]{Pang2026}, his paper establishes rank-one extremality only for $p \ge 4$ at $\alpha = 1/2$ and leaves the range $2 < p < 4$ completely open.
+
+\subsection{Why the Bilateral Gamma Envelope Fails Throughout $2 < p < 4$}
+
+Before stating our main theorems, we record a short structural obstruction showing that Pang's bilateral Gamma-difference envelope $Z_\delta^{(\alpha)}$ cannot possibly solve the range $2 < p < 4$ for any $\alpha > 0$. For $\delta \in [-1,1]$ and $\alpha > 0$, let $A \sim \mathrm{Gamma}\!\bigl(\alpha\frac{1+\delta}{2}, 1\bigr)$ and $B \sim \mathrm{Gamma}\!\bigl(\alpha\frac{1-\delta}{2}, 1\bigr)$ be independent, and set
+\begin{equation}\label{eq:Z-delta-def}
+  Z_\delta^{(\alpha)} \;:=\; \frac{A - B - \alpha\delta}{\sqrt{\alpha}}, \qquad Z_1^{(\alpha)} \stackrel{d}{=} X_\alpha.
+\end{equation}
+The characteristic function of $Z_\delta^{(\alpha)}$ is $\E[e^{it Z_\delta^{(\alpha)}}] = m_\alpha(t/\sqrt{\alpha}) \exp\bigl(-i\delta\, b_\alpha(t/\sqrt{\alpha})\bigr)$, where
+\begin{equation}\label{eq:m-b-def}
+  m_\alpha(v) \;:=\; (1 + v^2)^{-\alpha/2}, \qquad b_\alpha(v) \;:=\; \alpha(v - \arctan v) \qquad (v \ge 0).
+\end{equation}
+In particular, $Z_0^{(\alpha)}$ is symmetric with strictly positive real characteristic function $m_\alpha(t/\sqrt{\alpha})$. By the Fourier identity~\eqref{eq:fourier-2-4} established in Section~\ref{sec:fourier}, for every $\alpha > 0$ and every $p \in (2,4)$,
+\begin{equation}\label{eq:Z0-obstruction}
+  \E|Z_0^{(\alpha)}|^p - \E|Z_1^{(\alpha)}|^p
+  \;=\; C_p \int_0^\infty m_\alpha\!\left(\frac{t}{\sqrt{\alpha}}\right)\!\left[1 - \cos\!\left(b_\alpha\!\left(\frac{t}{\sqrt{\alpha}}\right)\right)\right]\frac{dt}{t^{p+1}} \;>\; 0,
+\end{equation}
+because $C_p = \frac{2}{\pi}\Gamma(p+1)\sin\!\bigl(\frac{\pi(p-2)}{2}\bigr) > 0$ and the integrand is strictly positive almost everywhere. (For example, at $\alpha = 1/2$ and $p = 3$, $\E|Z_0^{(1/2)}|^3 - \E|Z_1^{(1/2)}|^3 = +0.163184\dots > 0$.) Thus any $2$-point bilateral Gamma reduction that loses the Gaussian variance component necessarily reverses sign throughout $2 < p < 4$. Resolving the intermediate range $2 < p < 4$ therefore requires genuinely new methods.
+
+\subsection{Main Theorems}
+
+Our first main theorem completely resolves the open range $2 < p < 4$ together with its $p \to 2^+$ logarithmic second-moment endpoint for every $\alpha \ge 1/2$, with an explicit global dimension-free quantitative stability deficit.
+
+\begin{theorem}[Complete resolution of $2 < p < 4$ and $p = 2^+$ with quantitative rank-one stability]\label{thm:main-2-4}
+Let $\alpha \ge 1/2$, $n \ge 2$, and $a \in S^{n-1}$. Define the universal constants $t_0 := \frac{11}{8} = 1.375$, $c_0 := \frac{1}{500} = 0.002$, and $C_p := \frac{2}{\pi}\Gamma(p+1)\sin\!\bigl(\frac{\pi(p-2)}{2}\bigr) > 0$ for $p \in (2,4)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item For every $p \in (2,4)$,
+\begin{equation}\label{eq:thm1-lp}
+\begin{aligned}
+  \E|S_\alpha(e_1)|^p - \E|S_\alpha(a)|^p
+  &\;\ge\; C_p \left(\frac{11}{8}\right)^{2-p} \frac{c_0}{\alpha}\,\min\!\left(1 - \|a\|_\infty^2,\; \frac{1}{2}\right) \\
+  &\;\ge\; C_p \left(\frac{11}{8}\right)^{2-p} \frac{c_0}{2\alpha}\,\bigl(1 - \|a\|_\infty^2\bigr).
+\end{aligned}
+\end{equation}
+\item At the logarithmic second-moment endpoint $p = 2^+$,
+\begin{equation}\label{eq:thm1-log}
+\begin{aligned}
+  \E\!\left[S_\alpha(e_1)^2 \log|S_\alpha(e_1)|\right] - \E\!\left[S_\alpha(a)^2 \log|S_\alpha(a)|\right]
+  &\;\ge\; \frac{2 c_0}{\alpha}\,\min\!\left(1 - \|a\|_\infty^2,\; \frac{1}{2}\right) \\
+  &\;\ge\; \frac{c_0}{\alpha}\,\bigl(1 - \|a\|_\infty^2\bigr).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+In both~\eqref{eq:thm1-lp} and~\eqref{eq:thm1-log}, equality holds if and only if $a = \pm e_k$ for some $k \in \{1,\dots,n\}$ (i.e., $\|a\|_\infty = 1$).
+\end{theorem}
+
+Our second main theorem extends Pang's $p \ge 4$ theorem~\cite{Pang2026} from $\alpha = 1/2$ to every shape parameter $\alpha > 0$ by a purely analytic, self-contained proof.
+
+\begin{theorem}[Purely analytic rank-one extremality for all $p \ge 4$ and all $\alpha > 0$]\label{thm:main-ge4}
+For every $\alpha > 0$, every $p \ge 4$, every $n \ge 1$, and every $a \in S^{n-1}$,
+\begin{equation}\label{eq:thm2-ge4}
+  \E|S_\alpha(a)|^p \;\le\; \E|X_\alpha|^p.
+\end{equation}
+For $p = 4$, $\E[S_\alpha(a)^4] = 3 + \frac{6}{\alpha}\sum_{i=1}^n a_i^4 \le 3 + \frac{6}{\alpha} = \E[X_\alpha^4]$, with equality if and only if $a = \pm e_k$. For every $p > 4$, equality in~\eqref{eq:thm2-ge4} likewise holds if and only if $a = \pm e_k$.
+\end{theorem}
+
+Combining Theorems~\ref{thm:main-2-4} and~\ref{thm:main-ge4} immediately settles Bartczak--Nayar--Zwara Question~6 across all $p > 2$ (and $p = 2^+$) for every $\alpha \ge 1/2$, and in particular across all three Dyson Gaussian chaos ensembles.
+
+\begin{corollary}[Complete resolution across Dyson's three-fold way for all $p > 2$]\label{cor:dyson}
+Let $\beta \in \{1, 2, 4\}$ correspond to real symmetric ($\mathbb{F}_1 = \R$), complex Hermitian ($\mathbb{F}_2 = \C$), or quaternionic self-dual ($\mathbb{F}_4 = \HH$) $n \times n$ matrices $M$, and let $G$ be a standard $\mathbb{F}_\beta$-Gaussian vector in $\mathbb{F}_\beta^n$ with independent components of unit variance ($\E|G_k|^2 = 1$). Then for every $p > 2$ and every nonzero $M$,
+\begin{equation}\label{eq:dyson-lp}
+  \Bigl(\E\bigl|\langle G, M G\rangle - \tr M\bigr|^p\Bigr)^{1/p}
+  \;\le\; \|M\|_F\,\Bigl(\E\bigl||G_1|^2 - 1\bigr|^p\Bigr)^{1/p}
+  \;=\; \sqrt{\frac{2}{\beta}}\,\|M\|_F\,\bigl(\E|X_{\beta/2}|^p\bigr)^{1/p},
+\end{equation}
+with equality if and only if $\operatorname{rank}(M) = 1$. Moreover, at $p = 2^+$, writing $Q(M) := \sqrt{\frac{\beta}{2}}\,(\langle G, M G\rangle - \tr M)/\|M\|_F$, we have $\E[Q(M)^2 \log|Q(M)|] \le \E[X_{\beta/2}^2 \log|X_{\beta/2}|]$, with equality if and only if $\operatorname{rank}(M) = 1$.
+\end{corollary}
+
+In addition to Theorems~\ref{thm:main-2-4} and~\ref{thm:main-ge4}, we establish two purely analytic structural theorems that illuminate the geometry of $a \mapsto \E|S_\alpha(a)|^p$ for all $\alpha > 0$ (including $\alpha \in (0, 1/2)$) and explain how to bypass the obstruction~\eqref{eq:Z0-obstruction} within the $4$-convex order.
+
+\begin{theorem}[Purely analytic Astroid Gamma--Gaussian envelope for all $\alpha > 0$]\label{thm:astroid}
+Let $\alpha > 0$, $n \ge 1$, and $a \in S^{n-1}$. Define the signed cubic weights $p_+ := \sum_{a_i > 0} a_i^3 \ge 0$ and $p_- := \sum_{a_i < 0} |a_i|^3 \ge 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \emph{(Astroid feasibility)} The pair $(p_+, p_-)$ lies in the planar astroid region
+\begin{equation}\label{eq:astroid-region}
+  \mathcal{A} \;:=\; \bigl\{(p_+, p_-) \in [0,1]^2 : p_+^{2/3} + p_-^{2/3} \le 1\bigr\},
+\end{equation}
+and in particular $p_+ + p_- \le 1$.
+\item \emph{(Three-point Gamma--Gaussian dominance)} Let $A(p_+) \sim \mathrm{Gamma}(\alpha p_+, 1)$, $B(p_-) \sim \mathrm{Gamma}(\alpha p_-, 1)$, and $Z \sim \mathcal{N}(0,1)$ be independent (with $\mathrm{Gamma}(0,1) := \delta_0$), and define $Y_{p_+,p_-}^{(\alpha)}$ by
+\[
+  Y_{p_+,p_-}^{(\alpha)} \;:=\; \frac{A(p_+) - B(p_-) - \alpha(p_+ - p_-)}{\sqrt{\alpha}} + \sqrt{1 - p_+ - p_-}\, Z.
+\]
+For every $C^2$ function $f : \R \to \R$ of polynomial growth whose second derivative $f''$ is convex (in particular $f(x) = |x|^p$ for every $p \ge 3$),
+\begin{equation}\label{eq:astroid-dom}
+  \E\bigl[f(S_\alpha(a))\bigr] \;\le\; \E\bigl[f(Y_{p_+,p_-}^{(\alpha)})\bigr] \;\le\; \E\bigl[f(Z_\delta^{(\alpha)})\bigr],
+\end{equation}
+where $\delta = p_+ - p_- = \sum_{i=1}^n a_i^3$.
+\item \emph{(Reduction to the $1$-dimensional astroid boundary and strict $p=3$ Edgeworth monotonicity)} If $f$ is additionally even, then $(p_+, p_-)$ can be pushed monotonically along $+45^\circ$ rays onto the astroid boundary, yielding
+\[
+  \E\bigl[f(S_\alpha(a))\bigr] \;\le\; \sup_{t \in [1/2, 1]} \E\bigl[f(Y_\alpha^*(t))\bigr], \qquad Y_\alpha^*(t) := Y_{t^{3/2}, (1-t)^{3/2}}^{(\alpha)}.
+\]
+Unlike Pang's family $Z_\delta^{(\alpha)}$, the fourth cumulant $\kappa_4(Y_\alpha^*(t)) = \frac{6}{\alpha}(t^{3/2} + (1-t)^{3/2})$ is strictly increasing on $[1/2, 1]$. As a leading-order analytic diagnostic of its behavior for $p < 4$ (not used in the proofs of Theorems~\ref{thm:main-2-4}--\ref{thm:main-ge4}), at $p = 3$ the $O(\alpha^{-1})$ Edgeworth coefficient $h_3(t)$ of $\E|Y_\alpha^*(t)|^3$ satisfies
+\begin{equation}\label{eq:edgeworth-h3}
+\begin{aligned}
+  h_3'(t) &\;=\; \frac{\sqrt{2}}{4\sqrt{\pi}}\bigl(\sqrt{t} - \sqrt{1-t}\bigr)\Bigl[9 - 4\bigl(\sqrt{t} + \sqrt{1-t}\bigr)\bigl(1 + \sqrt{t(1-t)}\bigr)\Bigr] \\
+  &\;\ge\; \frac{\sqrt{2}(9 - 6\sqrt{2})}{4\sqrt{\pi}}\bigl(\sqrt{t} - \sqrt{1-t}\bigr) \;>\; 0
+\end{aligned}
+\end{equation}
+for all $t \in (1/2, 1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Purely analytic Gamma Stein spherical Hessian at $e_1$ for all $\alpha > 0, p > 2$]\label{thm:hessian}
+For every $\alpha > 0$ and every $p > 2$, let $F(\theta) := \E\bigl|\cos\theta\, X_{\alpha,1} + \sin\theta\, X_{\alpha,2}\bigr|^p$ along any great-circle geodesic through $e_1$ on $S^{n-1}$. Then $F'(0) = 0$ and
+\begin{equation}\label{eq:hessian-formula}
+  F''(0) \;=\; -\frac{p(p-1)}{\sqrt{\alpha}}\,\E\bigl[\sgn(X_\alpha)|X_\alpha|^{p-1}\bigr] \;<\; 0.
+\end{equation}
+Consequently, $e_1$ is a strict local maximizer of $a \mapsto \E|S_\alpha(a)|^p$ on $S^{n-1}$ for every $\alpha > 0$ and every $p > 2$.
+\end{theorem}
+
+\subsection{Architecture of Proof and Verification Scope}
+
+Our proof strategy keeps all structural, $p \ge 4$, local, and large-$\alpha$ arguments purely analytic and restricts computer assistance to the compact rectangle $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$. Table~\ref{tab:architecture} summarizes the logical division and verification scope.
+
+\begin{table}[ht]
+\centering
+\caption{Logical division between purely analytic arguments and computer-assisted interval certification.}\label{tab:architecture}
+\small
+\begin{tabular}{@{}p{4.3cm}p{3.4cm}p{6.8cm}@{}}
+\toprule
+\textbf{Result / Regime} & \textbf{Proof Mode} & \textbf{Method / Margin / Independent Verification} \\
+\midrule
+Theorem~\ref{thm:main-ge4} ($p \ge 4$, all $\alpha > 0$) & Purely analytic & Invariant $\{c>0,a>0,a+2b>0\}$, $3$-case AM--GM $E_\alpha \le 0$ (ratio $2/(e\log 4) < 0.531$), self-contained bilateral Stein recurrence and bootstrap \\
+Theorem~\ref{thm:astroid} (Astroid envelope, all $\alpha > 0$) & Purely analytic & $3$-point Lévy--Gaussian chord, astroid feasibility, $+45^\circ$ slide, leading-order $h_3'(t) > 0$ ($81 > 72$) \\
+Theorem~\ref{thm:hessian} (Hessian at $e_1$, all $\alpha > 0, p > 2$) & Purely analytic & Gamma Stein identity + single-crossing folded density \\
+Theorem~\ref{thm:main-2-4}: $\|a\|_\infty \le 1/\sqrt{2}$ & Purely analytic & Exact reduction $\RePart\phi_a(t) \le \phi_{D_\alpha}(t) = U_\alpha^{\mathrm{peel}}(1/\sqrt{2}, t)$ \\
+Theorem~\ref{thm:main-2-4}: $\alpha \ge 128$, all $x \in (0, 1/2]$ & Analytic (+ exact-$\Q$ scalar check) & Exact identity $1 - q^2 = x(1-x)(3+2\sqrt{x(1-x)})$; single closed-form scalar $M(128) = 0.0125063\dots > 1/80 \implies \alpha\mathcal{J}_{11/8} \ge 0.0031265\dots > 1/320 > c_0 = 1/500$ \\
+Theorem~\ref{thm:main-2-4}: $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$ & Multi-backend interval certificate & Zero-\texttt{libm} hardware \texttt{FE\_UPWARD} C++17 ($15{,}673$ dyadic boxes, $\min\alpha\mathcal{J}_{11/8} \ge 0.00250068$, buffer $> 0.0005$ above $c_0 = 1/500$); $100$-bit \texttt{mpmath.iv} replay ($773$ boxes, $\max\Delta = 5.12\times 10^{-8}$); AST-audited exact-$\Q$ 2D sweep-line tiling (area $255/4$, $0$ gaps, $0$ overlaps) \\
+Algebraic \& rational lemmas & Standalone Lean~4.36.0 & \texttt{Init}-only (\texttt{lean -DwarningAsError=true}), $15/15$ theorems, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Fourier Representation, Peeled Envelope, and $p$-Elimination}\label{sec:fourier}
+%=============================================================================
+
+Throughout Sections~\ref{sec:fourier}--\ref{sec:compact}, fix $\alpha > 0$ and $a = (a_1,\dots,a_n) \in S^{n-1}$. By permutation invariance and symmetry of the distribution of $|S_\alpha(a)|$ under $a \mapsto -a$, we may assume without loss of generality that
+\begin{equation}\label{eq:coord-order}
+  r \;:=\; a_1 \;=\; \|a\|_\infty \;\in\; (0, 1], \qquad x \;:=\; 1 - r^2 \;=\; \sum_{i=2}^n a_i^2 \;\in\; [0, 1), \qquad s \;:=\; \sqrt{x}.
+\end{equation}
+The characteristic function of $X_\alpha = (G_\alpha - \alpha)/\sqrt{\alpha}$ is
+\begin{equation}\label{eq:phi-e1}
+  \phi_{e_1}(t) \;:=\; \E\bigl[e^{it X_\alpha}\bigr]
+  \;=\; \left(1 - \frac{it}{\sqrt{\alpha}}\right)^{-\alpha} e^{-i\sqrt{\alpha}\, t}
+  \;=\; m_\alpha(v)\, e^{-i\theta_1(t)},
+\end{equation}
+where we write $v := t/\sqrt{\alpha}$, $m_\alpha(v) = (1 + v^2)^{-\alpha/2}$, and $\theta_1(t) := \alpha g(v)$ with
+\begin{equation}\label{eq:g-def}
+  g(u) \;:=\; u - \arctan u \;=\; \int_0^u \frac{y^2}{1 + y^2}\,dy \qquad (u \in \R).
+\end{equation}
+By independence, the characteristic function of $S_\alpha(a)$ is $\phi_a(t) = \prod_{i=1}^n \phi_{e_1}(a_i t) = |\phi_a(t)|\, e^{-i\Theta_a(t)}$, where
+\begin{equation}\label{eq:mod-phase-a}
+  |\phi_a(t)| \;=\; \prod_{i=1}^n \bigl(1 + a_i^2 v^2\bigr)^{-\alpha/2},
+  \qquad \Theta_a(t) \;=\; \sum_{i=1}^n \alpha\, g(a_i v) \;=\; \theta_r(t) + \theta_{\mathrm{rest}}(t),
+\end{equation}
+with $\theta_r(t) := \alpha g(rv)$ and $\theta_{\mathrm{rest}}(t) := \sum_{i=2}^n \alpha g(a_i v)$.
+
+\subsection{Gaussian-Subtracted Fourier Representation for $2 < p < 4$ and $p = 2^+$}
+
+\begin{lemma}[Fourier moment difference for $2 < p < 4$ and $p = 2^+$]\label{lem:fourier-2-4}
+Let $Y_1, Y_2$ be real random variables with $\E[Y_j] = 0$, $\E[Y_j^2] = 1$, and $\E[Y_j^4] < \infty$, and let $\phi_j(t) = \E[e^{it Y_j}]$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item For every $p \in (2,4)$, with $C_p = \frac{2}{\pi}\Gamma(p+1)\sin\!\bigl(\frac{\pi(p-2)}{2}\bigr) > 0$,
+\begin{equation}\label{eq:fourier-2-4}
+  \E|Y_1|^p - \E|Y_2|^p \;=\; C_p \int_0^\infty \frac{\RePart\phi_1(t) - \RePart\phi_2(t)}{t^{p+1}}\,dt.
+\end{equation}
+\item Taking the $p \to 2^+$ derivative yields the exact logarithmic second-moment identity
+\begin{equation}\label{eq:fourier-log}
+  \E\bigl[Y_1^2 \log|Y_1|\bigr] - \E\bigl[Y_2^2 \log|Y_2|\bigr] \;=\; 2 \int_0^\infty \frac{\RePart\phi_1(t) - \RePart\phi_2(t)}{t^3}\,dt.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $p \in (2,4)$, let $\psi_2(s) := \cos s - 1 + \frac{1}{2} s^2 \ge 0$ for all $s \in \R$. Standard integration by parts twice yields
+\begin{align*}
+  I_p \;:=\; \int_0^\infty \frac{\cos s - 1 + \frac{1}{2}s^2}{s^{p+1}}\,ds
+  &\;=\; \frac{1}{p(p-1)}\int_0^\infty \frac{1 - \cos s}{s^{p-1}}\,ds \\
+  &\;=\; \frac{\pi}{2\Gamma(p+1)\sin(\frac{\pi(p-2)}{2})} \;=\; C_p^{-1} \;>\; 0.
+\end{align*}
+Hence $|y|^p = C_p \int_0^\infty (\cos(ty) - 1 + \frac{1}{2}t^2 y^2)\, t^{-p-1}\,dt$ for all $y \in \R$. Since $\psi_2 \ge 0$ and $\E|Y_j|^p < \infty$, Tonelli's theorem justifies Fubini's theorem when taking expectations for $Y_1$ and $Y_2$ separately. Subtracting the two absolutely convergent integrals cancels the $-1 + \frac{1}{2}t^2 \E[Y_j^2] = -1 + \frac{1}{2}t^2$ terms identically, proving~\eqref{eq:fourier-2-4}.
+
+For~\eqref{eq:fourier-log}, since $\E[Y_1^2] = \E[Y_2^2] = 1$, divide~\eqref{eq:fourier-2-4} by $p - 2 > 0$. As $p \downarrow 2$, $\frac{C_p}{p-2} = \frac{2}{\pi}\Gamma(p+1)\frac{\sin(\pi(p-2)/2)}{p-2} \to \frac{2}{\pi}\cdot 2 \cdot \frac{\pi}{2} = 2$. On the left-hand side, $\frac{|y|^p - |y|^2}{p-2} \to y^2\log|y|$ with domination by $1 + |y|^4 \in L^1$. On the right-hand side, $|\RePart\phi_1(t) - \RePart\phi_2(t)| \le \frac{1}{24}(\E[Y_1^4] + \E[Y_2^4])t^4$ near $t = 0$ (since $\RePart\phi_j(t) = 1 - \frac{1}{2}t^2 + \frac{1}{24}\E[Y_j^4]t^4 + o(t^4)$) and $|\RePart\phi_1(t) - \RePart\phi_2(t)| \le 2$ for $t \ge 1$, so the integrand is dominated uniformly for $p \in (2, 5/2]$ by $C\min(t^{3/2}, t^{-3}) \in L^1(0,\infty)$. Dominated convergence yields~\eqref{eq:fourier-log}.
+\end{proof}
+
+\subsection{Monotone Phase Envelope and Two-Sided Modulus Sandwich}
+
+To obtain a dimension-free lower bound on $\RePart\phi_{e_1}(t) - \RePart\phi_a(t)$ depending only on $(\alpha, x, t)$ and valid uniformly over all $n \ge 2$ and all $a \in S^{n-1}$ with $\|a\|_\infty = \sqrt{1-x}$, we bound the modulus $|\phi_a(t)|$ from both sides and the remainder phase $\theta_{\mathrm{rest}}(t)$ from above.
+
+\begin{lemma}[Exact monotone phase envelope $\widehat{h}$]\label{lem:h-hat}
+Define $h(u) := \frac{u - \arctan u}{u^2}$ for $u > 0$ and $h(0) := 0$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $h$ is strictly increasing on $[0, w_*]$ and strictly decreasing on $[w_*, \infty)$, where $w_*$ is the unique positive root of
+\begin{equation}\label{eq:eta-root}
+  \eta(w) \;:=\; 2\arctan w - \frac{w(2 + w^2)}{1 + w^2} \;=\; 0.
+\end{equation}
+Moreover, $w_*$ lies in the interval $[1.51499460603,\, 1.51499460605]$, and $h_* := h(w_*)$ lies in $(0.229878402,\, 0.229878403)$.
+\item The monotone envelope $\widehat{h}(w) := \max_{0 \le u \le w} h(u) = h(\min(w, w_*))$ satisfies $0 \le \widehat{h}(w) \le \min(w/3, h_*)$ for all $w \ge 0$, and for every $a \in S^{n-1}$ with $x = \sum_{i=2}^n a_i^2$ and $s = \sqrt{x}$,
+\begin{equation}\label{eq:theta-rest-bound}
+  |\theta_{\mathrm{rest}}(t)| \;\le\; \alpha x v^2\, \widehat{h}(sv) \qquad (v = t/\sqrt{\alpha} \ge 0).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiating gives $h'(u) = \frac{1}{u^3}\bigl(2\arctan u - \frac{u(2+u^2)}{1+u^2}\bigr) = \frac{\eta(u)}{u^3}$. Writing $\frac{u(2+u^2)}{1+u^2} = u + \frac{u}{1+u^2}$, we obtain
+\[
+  \eta'(u) \;=\; \frac{2}{1+u^2} - 1 - \frac{1-u^2}{(1+u^2)^2}
+  \;=\; \frac{2(1+u^2) - (1+u^2)^2 - (1-u^2)}{(1+u^2)^2}
+  \;=\; \frac{u^2(1 - u^2)}{(1+u^2)^2}.
+\]
+Thus $\eta(0) = 0$, $\eta$ is strictly increasing on $(0,1)$ with $\eta(1) = \frac{\pi}{2} - \frac{3}{2} > 0$, strictly decreasing on $(1,\infty)$, and $\lim_{u\to\infty}\eta(u) = -\infty$. Hence $\eta$ has a unique positive root $w_* > 1$, so $h$ increases strictly on $[0, w_*]$ and decreases strictly on $[w_*, \infty)$. The bracket on $w_*$ and $h_* = h(w_*)$ follows directly by exact-$\Q$ alternating series evaluation of $\eta$ at the endpoints (verified in Backend~B).
+
+For (b), $g(u) = \int_0^u \frac{y^2}{1+y^2}\,dy \le \frac{u^3}{3}$ gives $h(u) \le u/3$ for all $u \ge 0$, hence $\widehat{h}(w) \le \min(w/3, h_*)$. Since $g$ is odd and $|a_i| \le \sqrt{\sum_{j=2}^n a_j^2} = s$ for every $i \ge 2$,
+\[
+  |\theta_{\mathrm{rest}}(t)|
+  \;\le\; \sum_{i=2}^n \alpha\, g(|a_i|v)
+  \;=\; \sum_{i=2}^n \alpha\, a_i^2 v^2\, h(|a_i|v)
+  \;\le\; \sum_{i=2}^n \alpha\, a_i^2 v^2\, \widehat{h}(sv)
+  \;=\; \alpha x v^2\, \widehat{h}(sv). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+A subtle pitfall is to assume $h(u) = (u - \arctan u)/u^2$ is globally increasing; it actually peaks at $w_* \approx 1.5150$ and decays as $1/u$ as $u \to \infty$. Passing to the exact monotone envelope $\widehat{h}(w) = h(\min(w, w_*))$ preserves tightness for $sv \le w_*$ (in particular throughout $[0, t_0]$ for all $\alpha \ge 1/2$) while remaining unconditionally valid for all $t \ge 0$.
+\end{remark}
+
+\begin{lemma}[Exact two-sided modulus ratio sandwich]\label{lem:modulus-sandwich}
+For every $\alpha > 0$, $a \in S^{n-1}$ with $r = \|a\|_\infty = \sqrt{1-x}$, and $t \ge 0$ ($v = t/\sqrt{\alpha}$), let
+\begin{equation}\label{eq:W-Flo-Fhi}
+  W \;:=\; \frac{x(1-x)\,v^4}{1 + v^2} \;=\; \frac{x(1-x)\,t^4}{\alpha(\alpha + t^2)},
+  \qquad F_{\mathrm{hi}} \;:=\; (1 + W)^{-\alpha/2},
+  \qquad F_{\mathrm{lo}} \;:=\; \exp\!\left(-\frac{x t^4}{2(\alpha + t^2)}\right).
+\end{equation}
+Then the modulus ratio $F_a(t) := |\phi_a(t)| / |\phi_{e_1}(t)|$ satisfies
+\begin{equation}\label{eq:F-sandwich}
+  0 \;<\; F_{\mathrm{lo}} \;\le\; F_a(t) \;\le\; F_{\mathrm{hi}} \;\le\; 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the upper bound, since $\log(1+u)$ is concave on $[0,\infty)$ with $\log 1 = 0$, it is subadditive: $\sum_{i=2}^n \log(1 + a_i^2 v^2) \ge \log\!\bigl(1 + (\sum_{i=2}^n a_i^2)v^2\bigr) = \log(1 + s^2 v^2)$. Multiplying by $(1 + r^2 v^2)$ and applying the exact identity $(1 + r^2 v^2)(1 + s^2 v^2) = 1 + (r^2 + s^2)v^2 + r^2 s^2 v^4 = (1 + v^2)(1 + W)$ (since $r^2 + s^2 = 1$ and $r^2 s^2 = x(1-x)$) gives
+\[
+  |\phi_a(t)| \;\le\; (1 + r^2 v^2)^{-\alpha/2}(1 + s^2 v^2)^{-\alpha/2}
+  \;=\; (1 + v^2)^{-\alpha/2}(1 + W)^{-\alpha/2} \;=\; |\phi_{e_1}(t)|\, F_{\mathrm{hi}}.
+\]
+For the lower bound, use $\log(1 + u) \le u$ for $u \ge 0$ and $\log(1 - y) \le -y$ for $y \in [0, 1)$:
+\begin{align*}
+  \log\frac{|\phi_{e_1}(t)|}{|\phi_a(t)|}
+  &\;=\; \frac{\alpha}{2}\left[\sum_{i=2}^n \log(1 + a_i^2 v^2) + \log\!\left(\frac{1 + (1-x)v^2}{1 + v^2}\right)\right] \\
+  &\;\le\; \frac{\alpha}{2}\left[x v^2 + \log\!\left(1 - \frac{x v^2}{1 + v^2}\right)\right]
+  \;\le\; \frac{\alpha}{2}\left[x v^2 - \frac{x v^2}{1 + v^2}\right]
+  \;=\; \frac{\alpha x v^4}{2(1 + v^2)} \;=\; \frac{x t^4}{2(\alpha + t^2)}.
+\end{align*}
+Exponentiating gives $F_a(t) \ge F_{\mathrm{lo}}$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:h-hat} and~\ref{lem:modulus-sandwich} immediately yields our sign-safe peeled envelope. Define the phase interval endpoints
+\begin{equation}\label{eq:phi-lo-hi}
+  \phi_{\mathrm{lo}}(\alpha, x, t) \;:=\; \max\!\bigl(0,\; \theta_r(t) - \alpha x v^2\widehat{h}(sv)\bigr),
+  \qquad \phi_{\mathrm{hi}}(\alpha, x, t) \;:=\; \theta_r(t) + \alpha x v^2\widehat{h}(sv),
+\end{equation}
+and the maximum cosine $\bar{c}(\alpha, x, t) := \max_{\theta \in [\phi_{\mathrm{lo}}, \phi_{\mathrm{hi}}]} \cos\theta$. Since $|\Theta_a(t)| \in [\phi_{\mathrm{lo}}, \phi_{\mathrm{hi}}]$ and $\cos$ is even, we have $\cos(\Theta_a(t)) \le \bar{c}(\alpha, x, t)$. Because $F_a(t) \in [F_{\mathrm{lo}}, F_{\mathrm{hi}}]$ is positive,
+\begin{equation}\label{eq:U-peel-def}
+  \RePart\phi_a(t) \;=\; |\phi_{e_1}(t)|\, F_a(t)\cos(\Theta_a(t))
+  \;\le\; |\phi_{e_1}(t)|\, \begin{cases} F_{\mathrm{hi}}\,\bar{c}, & \bar{c} \ge 0, \\ F_{\mathrm{lo}}\,\bar{c}, & \bar{c} < 0 \end{cases}
+  \;=\;: U_\alpha^{\mathrm{peel}}(x, t).
+\end{equation}
+Crucially, the two-sided sandwich~\eqref{eq:F-sandwich} handles both signs of $\bar{c}$ rigorously: when $\bar{c} < 0$, multiplying by the lower bound $F_{\mathrm{lo}}$ (rather than $F_{\mathrm{hi}}$) is essential to preserve an upper bound on $\RePart\phi_a(t)$.
+
+\subsection{Elimination of $\|a\|_\infty \le 1/\sqrt{2}$ and Nazarov--Podkorytov $p$-Elimination}
+
+\begin{lemma}[Immediate elimination of $\|a\|_\infty \le 1/\sqrt{2}$]\label{lem:small-r}
+For every $\alpha > 0$, every $a \in S^{n-1}$ with $\|a\|_\infty \le 1/\sqrt{2}$, and every $t \ge 0$,
+\begin{equation}\label{eq:small-r-bound}
+  \RePart\phi_a(t) \;\le\; |\phi_a(t)| \;\le\; \left(1 + \frac{t^2}{2\alpha}\right)^{-\alpha} \;=\; U_\alpha^{\mathrm{peel}}\!\left(\frac{1}{2},\, t\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $u \mapsto \frac{\log(1+u v^2)}{u}$ is strictly decreasing on $(0,\infty)$ and $a_i^2 \le r^2 \le 1/2$ for all $i$,
+\[
+  \sum_{i=1}^n \log(1 + a_i^2 v^2) \;=\; \sum_{a_i \neq 0} a_i^2\,\frac{\log(1 + a_i^2 v^2)}{a_i^2}
+  \;\ge\; \sum_{i=1}^n a_i^2 \cdot \frac{\log(1 + v^2/2)}{1/2} \;=\; 2\log\!\left(1 + \frac{v^2}{2}\right),
+\]
+so $|\phi_a(t)| \le (1 + v^2/2)^{-\alpha}$. On the other hand, at $x = 1/2$ we have $r = s = 1/\sqrt{2}$, so $\theta_r(t) = \alpha g(v/\sqrt{2}) = \alpha\frac{v^2}{2} h(v/\sqrt{2}) \le \alpha\frac{v^2}{2}\widehat{h}(v/\sqrt{2})$, whence $\phi_{\mathrm{lo}}(\alpha, 1/2, t) = 0$ and therefore $\bar{c}(\alpha, 1/2, t) = 1 > 0$ for all $t \ge 0$. Moreover, $1 + W|_{x=1/2} = \frac{(1 + v^2/2)^2}{1 + v^2}$, so $U_\alpha^{\mathrm{peel}}(1/2, t) = |\phi_{e_1}(t)| F_{\mathrm{hi}}(1/2, t) \cdot 1 = (1 + v^2/2)^{-\alpha}$.
+\end{proof}
+
+Next, we eliminate the exponent $p \in [2, 4)$ completely by a truncated-integrand variant of the Nazarov--Podkorytov principle~\cite{NazarovPodkorytov2000}.
+
+\begin{proposition}[Truncated-integrand $p$-elimination]\label{prop:NP-elim}
+Fix $\alpha > 0$, $t_0 > 0$, and $a \in S^{n-1}$. Set $D_{\alpha,a}(t) := \RePart\phi_{e_1}(t) - \RePart\phi_a(t)$, and define the truncated integrand
+\begin{equation}\label{eq:tilde-D}
+  \widetilde{D}_{\alpha,a}(t) \;:=\;
+  \begin{cases}
+    D_{\alpha,a}(t), & 0 < t \le t_0, \\
+    \min\bigl(D_{\alpha,a}(t),\, 0\bigr), & t > t_0.
+  \end{cases}
+\end{equation}
+If $D_{\alpha,a}(t) \ge 0$ for all $t \in (0, t_0]$, then for every $p \in (2,4)$,
+\begin{equation}\label{eq:NP-ineq}
+  \int_0^\infty \frac{D_{\alpha,a}(t)}{t^{p+1}}\,dt \;\ge\; t_0^{2-p} \int_0^\infty \frac{\widetilde{D}_{\alpha,a}(t)}{t^3}\,dt,
+\end{equation}
+and at $p = 2^+$, $\int_0^\infty \frac{D_{\alpha,a}(t)}{t^3}\,dt \ge \int_0^\infty \frac{\widetilde{D}_{\alpha,a}(t)}{t^3}\,dt$.
+\end{proposition}
+
+\begin{proof}
+Since $p > 2$, the weight $t^{2-p}$ is strictly decreasing on $(0,\infty)$. On $(0, t_0]$, $D_{\alpha,a}(t) \ge 0$ and $t^{2-p} \ge t_0^{2-p}$, so $D_{\alpha,a}(t)/t^{p+1} \ge t_0^{2-p}\, \widetilde{D}_{\alpha,a}(t)/t^3$. On $(t_0, \infty)$, $D_{\alpha,a}(t) \ge \widetilde{D}_{\alpha,a}(t)$ and $\widetilde{D}_{\alpha,a}(t) \le 0$ while $t^{2-p} \le t_0^{2-p}$, so $D_{\alpha,a}(t)/t^{p+1} \ge \widetilde{D}_{\alpha,a}(t)/t^{p+1} \ge t_0^{2-p}\,\widetilde{D}_{\alpha,a}(t)/t^3$. Integrating over $(0,\infty)$ gives~\eqref{eq:NP-ineq}. The $p = 2^+$ bound is immediate from $D_{\alpha,a} \ge \widetilde{D}_{\alpha,a}$.
+\end{proof}
+
+By Proposition~\ref{prop:NP-elim}, Lemma~\ref{lem:small-r}, and~\eqref{eq:U-peel-def}, define for $x \in (0, 1/2]$ and universal dyadic threshold $t_0 := 11/8$:
+\begin{equation}\label{eq:J-def}
+  D_{\alpha,x}^{\mathrm{peel}}(t) \;:=\; \RePart\phi_{e_1}(t) - U_\alpha^{\mathrm{peel}}(x, t),
+  \qquad \mathcal{J}_{11/8}(\alpha, x) \;:=\; \frac{1}{x}\int_0^\infty \frac{\widetilde{D}_{\alpha,x}^{\mathrm{peel}}(t)}{t^3}\,dt.
+\end{equation}
+To prove Theorem~\ref{thm:main-2-4} in its entirety, it suffices to show that for every $\alpha \ge 1/2$ and every $x \in (0, 1/2]$:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=2.2em]
+\item $D_{\alpha,x}^{\mathrm{peel}}(t) \ge 0$ for all $t \in (0, 11/8]$, and
+\item $\alpha\,\mathcal{J}_{11/8}(\alpha, x) \ge c_0 = \frac{1}{500}$.
+\end{enumerate}
+Indeed, if $\|a\|_\infty = \sqrt{1-x} \in [1/\sqrt{2}, 1)$ (so $x = 1 - \|a\|_\infty^2 \in (0, 1/2]$), then $D_{\alpha,a}(t) \ge D_{\alpha,x}^{\mathrm{peel}}(t)$ pointwise and $\int_0^\infty \widetilde{D}_{\alpha,a}(t) t^{-3}\,dt \ge x\,\mathcal{J}_{11/8}(\alpha, x) \ge \frac{c_0}{\alpha}(1 - \|a\|_\infty^2)$; if $\|a\|_\infty \le 1/\sqrt{2}$, then Lemma~\ref{lem:small-r} gives $D_{\alpha,a}(t) \ge D_{\alpha,1/2}^{\mathrm{peel}}(t)$ pointwise, so $\int_0^\infty \widetilde{D}_{\alpha,a}(t) t^{-3}\,dt \ge \frac{1}{2}\mathcal{J}_{11/8}(\alpha, 1/2) \ge \frac{c_0}{2\alpha}$. Both cases combine into $\frac{c_0}{\alpha}\min(1 - \|a\|_\infty^2, 1/2)$, yielding~\eqref{eq:thm1-lp} and~\eqref{eq:thm1-log} via Lemma~\ref{lem:fourier-2-4} and Proposition~\ref{prop:NP-elim}.
+
+%=============================================================================
+\section{Purely Analytic Proof of the Large-$\alpha$ Regime ($\alpha \ge 128$)}\label{sec:large-alpha}
+%=============================================================================
+
+We now prove properties~(i) and~(ii) above for every $\alpha \ge 128$ and every $x \in (0, 1/2]$ by a $100\%$ pen-and-paper argument that eliminates both $x$ and $\alpha$ analytically, leaving a single closed-form scalar inequality at $\alpha = 128$.
+
+\begin{lemma}[Exact algebraic phase-cancellation identity and convexity bound]\label{lem:phase-id}
+For every $x \in (0, 1/2]$, let $r = \sqrt{1-x}$, $s = \sqrt{x}$, and $q(x) := r^3 - s^3 = (1-x)^{3/2} - x^{3/2} \in [0, 1)$. Then:
+\begin{equation}\label{eq:exact-q-id}
+  1 - q(x)^2 \;=\; x(1 - x)\Bigl(3 + 2\sqrt{x(1-x)}\Bigr),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:rho-bound}
+  \rho(x) \;:=\; \frac{1 - q(x)^2}{9 x(1-x)} \;=\; \frac{3 + 2\sqrt{x(1-x)}}{9} \;\in\; \left[\frac{1}{3},\; \frac{4}{9}\right],
+  \qquad 1 - q(x) \;\le\; 2x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $r^2 + s^2 = 1$ and $r^2 s^2 = x(1-x)$, expanding directly gives
+\[
+  1 - (r^3 - s^3)^2 \;=\; (r^2 + s^2)^3 - (r^3 - s^3)^2
+  \;=\; r^2 s^2\bigl(3 r^2 + 3 s^2 + 2 r s\bigr)
+  \;=\; x(1-x)\bigl(3 + 2\sqrt{x(1-x)}\bigr).
+\]
+Since $0 < x(1-x) \le 1/4$ on $(0, 1/2]$, we have $0 < \sqrt{x(1-x)} \le 1/2$, proving $\rho(x) \in [1/3, 4/9]$. Finally, $f(x) := 1 - (1-x)^{3/2} + x^{3/2} - 2x$ satisfies $f(0) = f(1/2) = 0$ and $f''(x) = \frac{3}{4}(x^{-1/2} - (1-x)^{-1/2}) > 0$ on $(0, 1/2)$; strict convexity forces $f(x) \le 0$ on $[0, 1/2]$, i.e., $1 - q(x) \le 2x$.
+\end{proof}
+
+\begin{proposition}[Purely analytic large-$\alpha$ lower bound]\label{prop:large-alpha}
+For every $\alpha \ge 128$, every $n \ge 2$, and every $a \in S^{n-1}$ with $r = \|a\|_\infty = \sqrt{1-x} \in [1/\sqrt{2}, 1)$, we have $D_{\alpha,x}^{\mathrm{peel}}(t) > 0$ for all $t \in (0, 11/8]$ and
+\begin{equation}\label{eq:large-alpha-bound}
+  \frac{\alpha}{x}\int_0^\infty \frac{\widetilde{D}_{\alpha,a}(t)}{t^3}\,dt
+  \;\ge\; \frac{1}{4}\,M(128) \;>\; \frac{1}{320} \;=\; 0.003125 \;>\; c_0 \;=\; \frac{1}{500},
+\end{equation}
+where $M(128) = 0.012506317\dots > \frac{1}{80}$ is the explicit closed-form constant defined in~\eqref{eq:M-alpha-def}. Moreover, the exact same bound holds for $D_{\alpha,1/2}^{\mathrm{peel}}$ (hence for all $\|a\|_\infty \le 1/\sqrt{2}$).
+\end{proposition}
+
+\begin{proof}
+Fix $\alpha \ge 128$, $t_0 = 11/8$, and $T = 4$. Note that for all $t \in [0, 4]$ and $\alpha \ge 128$:
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item $s v = \frac{\sqrt{x}\, t}{\sqrt{\alpha}} \le \frac{4}{\sqrt{256}} = \frac{1}{4} < w_*$, so $\widehat{h}(sv) = h(sv)$ and hence $\alpha x v^2\widehat{h}(sv) = \alpha g(sv) = \theta_s(t)$;
+\item since $r \ge s > 0$ and $g$ is strictly increasing, $\theta_r(t) \ge \theta_s(t) \ge 0$, so $\phi_{\mathrm{lo}}(t) = \theta_r(t) - \theta_s(t) \in [0, \theta_1(t)]$;
+\item $|\Theta_a(t)| \le \theta_r(t) + \theta_s(t) \le \frac{(r^3 + s^3) t^3}{3\sqrt{\alpha}} \le \frac{t^3}{3\sqrt{\alpha}} \le \frac{64}{3\sqrt{128}} < 1.9 < \pi$, so $\cos(\Theta_a(t)) \le \cos(\phi_{\mathrm{lo}}(t))$.
+\end{itemize}
+Because $F_a(t) \in [F_{\mathrm{lo}}, F_{\mathrm{hi}}]$ and $\cos(\Theta_a(t)) \le \cos(\phi_{\mathrm{lo}}(t))$ on $[0, 4]$, the algebraic identity $\cos\theta_1 - F_a\cos\phi_{\mathrm{lo}} = (1 - F_a)\cos\phi_{\mathrm{lo}} - (\cos\phi_{\mathrm{lo}} - \cos\theta_1)$ yields
+\[
+  D_{\alpha,a}(t) \;\ge\; |\phi_{e_1}(t)|\Bigl[\bigl(1 - F_a(t)\bigr)\cos\phi_{\mathrm{lo}}(t) - \bigl(\cos\phi_{\mathrm{lo}}(t) - \cos\theta_1(t)\bigr)\Bigr].
+\]
+To handle both signs of $\cos\phi_{\mathrm{lo}}(t)$ uniformly on $[0, 4]$, note that $\cos\phi_{\mathrm{lo}}(t) \ge 1 - \frac{1}{2}\phi_{\mathrm{lo}}(t)^2$, $1 - F_a(t) \ge 1 - F_{\mathrm{hi}} \ge 0$, and $1 - F_a(t) \le 1 - F_{\mathrm{lo}} \le \frac{x t^4}{2(\alpha+t^2)} \le \frac{x t^4}{2\alpha}$. Hence, unconditionally for every $t \in [0, 4]$,
+\begin{equation}\label{eq:sign-safe-1F}
+  \bigl(1 - F_a(t)\bigr)\cos\phi_{\mathrm{lo}}(t)
+  \;\ge\; \bigl(1 - F_a(t)\bigr)\left(1 - \frac{\phi_{\mathrm{lo}}(t)^2}{2}\right)
+  \;\ge\; \bigl(1 - F_{\mathrm{hi}}\bigr) - \frac{x t^4}{2\alpha}\cdot\frac{\phi_{\mathrm{lo}}(t)^2}{2}.
+\end{equation}
+We bound each of the three pieces on $[0, 4]$:
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
+\item \emph{Modulus gain $1 - F_{\mathrm{hi}}$:} Since $w \mapsto (1+w)^{-\alpha/2}$ is convex with second derivative $\le \frac{\alpha(\alpha+2)}{4}$ on $[0,\infty)$, Taylor's theorem gives $1 - (1+W)^{-\alpha/2} \ge \frac{\alpha}{2}W - \frac{\alpha(\alpha+2)}{8}W^2$. Using $\frac{\alpha}{2}W = \frac{x(1-x)t^4}{2(\alpha+t^2)} \ge \frac{x(1-x)t^4}{2\alpha} - \frac{x(1-x)t^6}{2\alpha^2}$ and $x(1-x) \le \frac{1}{4}$ inside $W^2$, we obtain
+\[
+  \frac{\alpha}{x}\bigl(1 - F_{\mathrm{hi}}\bigr)
+  \;\ge\; \frac{1-x}{2}t^4 - \frac{1-x}{2\alpha}t^6 - \frac{(\alpha+2)(1-x)}{32\alpha^2}t^8.
+\]
+\item \emph{Cross term:} Since $0 \le \phi_{\mathrm{lo}}(t) \le \theta_r(t) \le \frac{r^3 t^3}{3\sqrt{\alpha}}$, we have
+\[
+  \frac{\alpha}{x}\cdot\frac{x t^4}{2\alpha}\cdot\frac{\phi_{\mathrm{lo}}(t)^2}{2}
+  \;\le\; \frac{r^6 t^{10}}{36\alpha} \;=\; \frac{(1-x)^3}{36\alpha}\,t^{10}.
+\]
+(Note: dividing by $c_1(x) = \frac{1-x}{2}$ gives $\frac{(1-x)^2}{18\alpha} t^{10} \le \frac{1}{18\alpha} t^{10}$.)
+\item \emph{Phase difference $\cos\phi_{\mathrm{lo}}(t) - \cos\theta_1(t)$:} Because $0 \le \phi_{\mathrm{lo}}(t) \le \theta_1(t) \le \pi$,
+\[
+  \cos\phi_{\mathrm{lo}}(t) - \cos\theta_1(t)
+  \;=\; 2\sin\!\left(\frac{\theta_1 + \phi_{\mathrm{lo}}}{2}\right)\sin\!\left(\frac{\theta_1 - \phi_{\mathrm{lo}}}{2}\right)
+  \;\le\; \frac{(\theta_1 + \phi_{\mathrm{lo}})(\theta_1 - \phi_{\mathrm{lo}})}{2}.
+\]
+Now $\theta_1 - \phi_{\mathrm{lo}} = \alpha\int_{rv}^v \frac{y^2}{1+y^2}\,dy + \alpha\int_0^{sv} \frac{y^2}{1+y^2}\,dy \le \frac{(1 - r^3 + s^3)t^3}{3\sqrt{\alpha}} = \frac{(1-q)t^3}{3\sqrt{\alpha}}$, while $\theta_s(t) = \alpha\int_0^{sv}\frac{y^2}{1+y^2}\,dy \ge \alpha\int_0^{sv}(y^2 - y^4)\,dy = \frac{s^3 t^3}{3\sqrt{\alpha}} - \frac{s^5 t^5}{5\alpha^{3/2}}$ gives $\theta_1 + \phi_{\mathrm{lo}} = \theta_1 + \theta_r - \theta_s \le \frac{(1+q)t^3}{3\sqrt{\alpha}} + \frac{x^{5/2} t^5}{5\alpha^{3/2}}$. Multiplying and applying Lemma~\ref{lem:phase-id} yields
+\[
+  \frac{\alpha}{x}\bigl(\cos\phi_{\mathrm{lo}}(t) - \cos\theta_1(t)\bigr)
+  \;\le\; \frac{1 - q^2}{18 x} t^6 + \frac{(1-q)x^{3/2}}{30\alpha} t^8.
+\]
+\end{enumerate}
+
+Divide the combined lower bound on $\frac{\alpha}{x t^3} D_{\alpha,a}(t)$ by $c_1(x) := \frac{1-x}{2} \in [\frac{1}{4}, \frac{1}{2}]$. By Lemma~\ref{lem:phase-id}, the leading term is
+\[
+  \frac{L(t)}{c_1(x)} \;=\; t - \rho(x)\,t^3 \;\ge\; t - \frac{4}{9}\,t^3 \qquad (\forall\, t \ge 0),
+\]
+while the error coefficients divided by $c_1(x)$ satisfy uniformly over $x \in (0, 1/2]$ (using $1 - q \le 1$, $x^{3/2}/(1-x) \le 1/\sqrt{2} < 71/100$, and $(1-x)^2 \le 1$):
+\[
+  e_3(\alpha) := \frac{1}{\alpha}, \qquad
+  e_5(\alpha) := \frac{\alpha+2}{16\alpha^2} + \frac{71}{1500\alpha}, \qquad
+  e_7(\alpha) := \frac{1}{18\alpha}.
+\]
+Setting $E_\alpha(t) := e_3(\alpha) t^3 + e_5(\alpha) t^5 + e_7(\alpha) t^7$, we have for every $t \in [0, 4]$,
+\begin{equation}\label{eq:pointwise-large-alpha}
+  \frac{\alpha D_{\alpha,a}(t)}{x\, c_1(x)\, t^3}
+  \;\ge\; |\phi_{e_1}(t)|\Bigl[\bigl(t - \tfrac{4}{9} t^3\bigr) - E_\alpha(t)\Bigr].
+\end{equation}
+Check positivity on $(0, 11/8]$: for $t \in (0, 11/8]$ and $\alpha \ge 128$, note $e_5(128) = \frac{130}{16\cdot 128^2} + \frac{71}{1500\cdot 128} < 0.000866$, so
+\begin{align*}
+  t - \tfrac{4}{9}t^3 - E_\alpha(t)
+  &\;\ge\; t\left[1 - \frac{4}{9}\!\left(\frac{11}{8}\right)^2 - \frac{1}{128}\!\left(\frac{11}{8}\right)^2 - e_5(128)\!\left(\frac{11}{8}\right)^4 - \frac{1}{18\cdot 128}\!\left(\frac{11}{8}\right)^6\right] \\
+  &\;=\; 0.138924\ldots\, t \;>\; \frac{1}{8}\, t \;>\; 0,
+\end{align*}
+confirming $D_{\alpha,a}(t) > 0$ (and identically $D_{\alpha,x}^{\mathrm{peel}}(t) > 0$) on $(0, 11/8]$.
+
+For the integral on $[0, 4]$, note that for every $b > 0$ and $t \in [0, b]$,
+\[
+  e^{-t^2/2} \;\le\; |\phi_{e_1}(t)| \;=\; \left(1 + \frac{t^2}{\alpha}\right)^{-\alpha/2} \;\le\; e^{-c_\alpha(b)\, t^2/2},
+  \qquad c_\alpha(b) \;:=\; \frac{\alpha}{b^2}\log\!\left(1 + \frac{b^2}{\alpha}\right),
+\]
+because $\log(1+u) \le u$ and $u \mapsto u^{-1}\log(1+u)$ is strictly decreasing on $(0,\infty)$. Partition $[0, 4]$ into four rational bands $B_1 = [0, 11/8]$, $B_2 = [11/8, 2]$, $B_3 = [2, 3]$, $B_4 = [3, 4]$ with exact Gaussian moments
+\[
+  M_k(a, b; c) \;:=\; \int_a^b t^{2k-1} e^{-c t^2/2}\,dt
+  \;=\; \frac{2^{k-1}(k-1)!}{c^k}\left[e^{-u}\sum_{j=0}^{k-1}\frac{u^j}{j!}\right]_{u = c b^2/2}^{u = c a^2/2}.
+\]
+On $B_1 = [0, 11/8]$, $t - \frac{4}{9}t^3 > 0$, so $|\phi_{e_1}(t)|(t - \frac{4}{9}t^3) \ge e^{-t^2/2}(t - \frac{4}{9}t^3)$. On $[11/8, 3/2]$, $t - \frac{4}{9}t^3 \ge 0$, so $\min(0, (t - \frac{4}{9}t^3) - E_\alpha(t)) \ge -E_\alpha(t)$. On $[3/2, 4]$, $t - \frac{4}{9}t^3 \le 0$, so $|\phi_{e_1}(t)|(t - \frac{4}{9}t^3) \ge e^{-c_\alpha(b)t^2/2}(t - \frac{4}{9}t^3)$ on each band $[a,b]$. Similarly, $-|\phi_{e_1}(t)| E_\alpha(t) \ge -e^{-c_\alpha(b)t^2/2} E_\alpha(t)$ on each band $B_j = [a_j, b_j]$.
+
+Finally, on the tail $[4, \infty)$ we work directly with $D_{\alpha,a}(t) = |\phi_a(t)|(\cos\theta_1 - \cos\Theta_a) + (|\phi_{e_1}(t)| - |\phi_a(t)|)\cos\theta_1$ (without needing $|\Theta_a| \le \pi$). By Lemma~\ref{lem:modulus-sandwich}, $0 \le |\phi_{e_1}(t)| - |\phi_a(t)| \le |\phi_{e_1}(t)|\frac{x t^4}{2(\alpha+t^2)} \le |\phi_{e_1}(t)|\frac{x t^4}{2\alpha}$. By $|\sin z| \le |z|$ for all $z \in \R$, Lemma~\ref{lem:h-hat}, and Lemma~\ref{lem:phase-id},
+\[
+  |\cos\theta_1(t) - \cos\Theta_a(t)|
+  \;\le\; \frac{(|\theta_1| + |\Theta_a|)\,|\theta_1 - \Theta_a|}{2}
+  \;\le\; \frac{1}{2}\cdot\frac{2 t^3}{3\sqrt{\alpha}}\cdot\frac{(1-q)t^3}{3\sqrt{\alpha}}
+  \;\le\; \frac{2 x t^6}{9\alpha}.
+\]
+Dividing by $x t^3 / \alpha$ and integrating over $[4, \infty)$ gives the exact closed-form tail bound
+\begin{align*}
+  I_{\mathrm{tail}}(\alpha) &\;:=\; \int_4^\infty \left(\frac{t}{2} + \frac{2}{9}t^3\right)\!\left(1 + \frac{t^2}{\alpha}\right)^{-\alpha/2}dt \\
+  &\;=\; \left[\frac{\alpha}{2(\alpha-2)} + \frac{2\alpha}{9(\alpha-4)}\!\left(16 + \frac{2\alpha}{\alpha-2}\right)\right]\!\left(1 + \frac{16}{\alpha}\right)^{-(\alpha-2)/2}.
+\end{align*}
+Because $c_1(x) \ge 1/4$, dividing the tail by $c_1(x)$ contributes at most $4 I_{\mathrm{tail}}(\alpha)$. Therefore, for every $\alpha \ge 128$ and every $x \in (0, 1/2]$,
+\begin{equation}\label{eq:M-alpha-def}
+\begin{aligned}
+  \frac{\alpha}{x\,c_1(x)}\int_0^\infty \frac{\widetilde{D}_{\alpha,a}(t)}{t^3}\,dt
+  \;\ge\; M(\alpha) \;:=\;&
+  \Bigl(M_1(0, \tfrac{11}{8}; 1) - \tfrac{4}{9} M_2(0, \tfrac{11}{8}; 1)\Bigr) \\
+  &+ \sum_{j=2}^{4}\Bigl(M_1(\tilde{a}_j, b_j; c_j) - \tfrac{4}{9} M_2(\tilde{a}_j, b_j; c_j)\Bigr) \\
+  &- \sum_{j=1}^{4}\Bigl(e_3(\alpha) M_2(a_j,b_j;c_j) + e_5(\alpha) M_3(a_j,b_j;c_j) \\
+  &\qquad\quad + e_7(\alpha) M_4(a_j,b_j;c_j)\Bigr) - 4 I_{\mathrm{tail}}(\alpha),
+\end{aligned}
+\end{equation}
+where $\tilde{a}_j := \max(a_j, 3/2)$ and $c_j := c_\alpha(b_j)$.
+
+To verify that $M(\alpha)$ is strictly increasing on $[128, \infty)$, inspect each of its four constituents:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=2.2em]
+\item The first term $M_1(0, 11/8; 1) - \frac{4}{9}M_2(0, 11/8; 1)$ is independent of $\alpha$.
+\item For every fixed $b > 0$, setting $u = b^2/\alpha > 0$ gives $\frac{\partial c_\alpha(b)}{\partial\alpha} = \frac{1}{b^2}[\log(1+u) - \frac{u}{1+u}] > 0$, so each $c_\alpha(b_j)$ is strictly increasing in $\alpha$. On every band $[\tilde{a}_j, b_j] \subset [3/2, 4]$, the factor $t - \frac{4}{9}t^3$ is nonpositive (strictly negative on $(3/2, 4]$), so the integrand $(t - \frac{4}{9}t^3)e^{-c t^2/2}$ is pointwise increasing in $c$; hence the second sum in~\eqref{eq:M-alpha-def} is strictly increasing in $\alpha$.
+\item Each $e_k(\alpha)$ ($k \in \{3,5,7\}$) is strictly decreasing in $\alpha$, and $e^{-c t^2/2} > 0$ is strictly decreasing in $c$, so the subtracted error sum is strictly decreasing in $\alpha$.
+\item Since $\frac{\partial}{\partial\alpha}[\frac{\alpha}{2}\log(1 + t^2/\alpha)] = \frac{1}{2}[\log(1+w) - \frac{w}{1+w}] > 0$ ($w = t^2/\alpha > 0$), the integrand $(\frac{t}{2} + \frac{2}{9}t^3)(1 + t^2/\alpha)^{-\alpha/2}$ is pointwise strictly decreasing in $\alpha$ on $[4,\infty)$, so $4 I_{\mathrm{tail}}(\alpha)$ is strictly decreasing in $\alpha$.
+\end{enumerate}
+Hence $M(\alpha) \ge M(128)$ for every $\alpha \ge 128$. Table~\ref{tab:M128} displays the exact four-band numerical decomposition at $\alpha = 128$, where $e_3(128) = \frac{1}{128} = 0.0078125$, $e_5(128) = \frac{130}{16\cdot 128^2} + \frac{71}{1500\cdot 128} \approx 0.000865702$, $e_7(128) = \frac{1}{2304} \approx 0.000434028$, and $(1 + 16/128)^{-63} = (8/9)^{63} \approx 0.000598951$ gives $4 I_{\mathrm{tail}}(128) \approx 0.011126710$. Summing the columns yields
+\begin{align*}
+  M(128) &\;=\; 0.394434746 - 0.322778753 - 0.048022966 - 0.011126710 \\
+  &\;=\; 0.012506317\ldots \;>\; \frac{1}{100} \;=\; 0.01,
+\end{align*}
+(and in fact $> \frac{1}{80} = 0.0125$, verified both in $100$-bit \texttt{mpmath.iv} and in pure-stdlib exact-$\Q$ arithmetic in Backend~B). Multiplying by $c_1(x) \ge 1/4$ gives $\frac{\alpha}{x}\int_0^\infty \widetilde{D}_{\alpha,a}(t)t^{-3}\,dt \ge 0.003126579\ldots > \frac{1}{400} > c_0 = \frac{1}{500}$, proving~\eqref{eq:large-alpha-bound}. Finally, for $D_{\alpha,1/2}^{\mathrm{peel}}(t) = |\phi_{e_1}(t)|(\cos\theta_1 - (1+W_{1/2})^{-\alpha/2})$ on $[4,\infty)$, we have $D_{\alpha,1/2}^{\mathrm{peel}}(t) \ge -|\phi_{e_1}(t)|(1 - \cos\theta_1) \ge -|\phi_{e_1}(t)|\frac{t^6}{18\alpha}$, whose contribution divided by $\frac{1}{2}t^3/\alpha$ is $\frac{1}{9}t^3 < \frac{t}{2} + \frac{2}{9}t^3$, so the exact same bound holds for all $\|a\|_\infty \le 1/\sqrt{2}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact four-band decomposition of the closed-form lower bound $M(128)$ in Proposition~\ref{prop:large-alpha}, independently verified in $100$-bit \texttt{mpmath.iv} and exact-$\Q$ arithmetic (Backend~B).}\label{tab:M128}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Band $[a_j, b_j]$ & $c_{128}(b_j)$ & Positive term & Negative term & Error term \\
+\midrule
+$[0,\; 11/8]$ & $0.992686673$ & $+0.394434746$ & $0$ & $0.004652835$ \\
+$[11/8,\; 2]$ & $0.984693077$ & $0$ & $-0.064646872$ & $0.010091968$ \\
+$[2,\; 3]$ & $0.966409414$ & $0$ & $-0.201833788$ & $0.021765850$ \\
+$[3,\; 4]$ & $0.942264285$ & $0$ & $-0.056298092$ & $0.011512314$ \\
+\midrule
+\textbf{Band totals} & --- & $+0.394434746$ & $-0.322778753$ & $0.048022966$ \\
+\multicolumn{4}{@{}l}{Tail contribution $4 I_{\mathrm{tail}}(128)$ on $[4,\infty)$ (with $(8/9)^{63} \approx 0.000598951$)} & $0.011126710$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Net closed-form bound} $M(128) = \text{Pos} + \text{Neg} - \text{Err} - 4I_{\mathrm{tail}}(128)$} & $\mathbf{+0.012506317 > 0.01}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Multi-Backend Certification of $[1/2, 128] \times [0, 1/2]$ and Proof of Theorem~\ref{thm:main-2-4}}\label{sec:compact}
+%=============================================================================
+
+Proposition~\ref{prop:large-alpha} closes the unbounded region $\alpha \ge 128$, leaving the compact dyadic rectangle $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$ (of exact area $255/4 = 63.75$). In this section we prove in full every pointwise, phase-locked, and tail bound executed by our interval certifiers, so that the mathematical soundness of the certificate can be audited directly from the manuscript.
+
+\subsection{Complete Derivation of the Certified Pointwise, Phase-Locked, and Tail Bounds}
+
+To eliminate both the $0/0$ singularity as $x \to 0^+$ or $t \to 0^+$ and the opposite $x$-monotonicity wrapping between the modulus gain and phase loss, we work with the normalized integrand
+\begin{equation}\label{eq:norm-integrand}
+  \Phi(\alpha, x, t) \;:=\; \frac{\alpha\, D_{\alpha,x}^{\mathrm{peel}}(t)}{x(1-x)\, t^4}
+\end{equation}
+on each sub-box $B = [\alpha_{\mathrm{lo}}, \alpha_{\mathrm{hi}}] \times [x_{\mathrm{lo}}, x_{\mathrm{hi}}] \times [t_a, t_b] \subset [1/2, 128] \times [0, 1/2] \times [0, \infty)$. Note that $\frac{\alpha D_{\alpha,x}^{\mathrm{peel}}(t)}{x(1-x)t^3} = t\,\Phi(\alpha, x, t) \ge t_a \Phi_{\mathrm{lb}}$ when $\Phi_{\mathrm{lb}} \ge 0$, and $\ge t_b \Phi_{\mathrm{lb}}$ when $\Phi_{\mathrm{lb}} < 0$.
+
+\begin{proposition}[Rigorous pointwise lower bounds on $\Phi(\alpha, x, t)$]\label{prop:pointwise-cert}
+Fix a box $B = [\alpha_{\mathrm{lo}}, \alpha_{\mathrm{hi}}] \times [x_{\mathrm{lo}}, x_{\mathrm{hi}}] \times [t_a, t_b]$ with $\alpha_{\mathrm{lo}} \ge 1/2$, $0 \le x_{\mathrm{lo}} \le x_{\mathrm{hi}} \le 1/2$, and $0 \le t_a \le t_b$. Set $r = \sqrt{1-x}$, $s = \sqrt{x}$, $v = t/\sqrt{\alpha}$, and let $F_a \in [F_{\mathrm{lo}}, F_{\mathrm{hi}}]$, $\phi_{\mathrm{lo}}, \phi_{\mathrm{hi}}, \bar{c}$ be as in~\eqref{eq:W-Flo-Fhi}--\eqref{eq:U-peel-def}. Then on $B$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \emph{(Monotonicity of $|\phi_{e_1}|$, $W$, and $A_n$)} The modulus $|\phi_{e_1}(t)| = (1 + t^2/\alpha)^{-\alpha/2}$ is strictly decreasing in both $\alpha$ and $t$, so $|\phi_{e_1}(t)| \in [(1 + t_b^2/\alpha_{\mathrm{hi}})^{-\alpha_{\mathrm{hi}}/2},\, (1 + t_a^2/\alpha_{\mathrm{lo}})^{-\alpha_{\mathrm{lo}}/2}]$. The quantity $W = \frac{x(1-x)t^4}{\alpha(\alpha+t^2)}$ is nondecreasing in $x \in [0, 1/2]$ and $t \ge 0$ and decreasing in $\alpha > 0$, giving $W \in [W_{\mathrm{lo}}, W_{\mathrm{hi}}]$. Moreover, the slope ratio $R(\alpha, W) := \frac{1 - (1+W)^{-\alpha/2}}{(\alpha/2)W} = \int_0^1 (1 + uW)^{-\alpha/2 - 1}\,du$ is strictly decreasing in both $\alpha > 0$ and $W \ge 0$, so $R(\alpha, W) \ge R(\alpha_{\mathrm{hi}}, W_{\mathrm{hi}})$. Consequently, the normalized modulus term $A_n := \frac{\alpha(1 - F_a(t))}{x(1-x)t^4}$ satisfies
+\begin{equation}\label{eq:An-bounds}
+  A_{n,\mathrm{lo}} \;:=\; \frac{R(\alpha_{\mathrm{hi}}, W_{\mathrm{hi}})}{2(1 + t_b^2/\alpha_{\mathrm{lo}})}
+  \;\le\; A_n
+  \;\le\; \frac{1}{2(1 - x_{\mathrm{hi}})(1 + t_a^2/\alpha_{\mathrm{hi}})} \;=:\; A_{n,\mathrm{hi}}.
+\end{equation}
+\item \emph{(Phase-difference bounds)} The scaled coordinate phase gap $\Delta_g := \frac{\sqrt{\alpha}(\theta_1 - \theta_r)}{x t^3}$ satisfies
+\begin{equation}\label{eq:sdg-bounds}
+  \frac{r^2}{(1+r)(1 + r^2 v^2)}
+  \;\le\; \Delta_g
+  \;\le\; \min\!\left(\frac{1}{(1+r)(1+v^2)},\; \frac{1 + r + r^2}{3(1+r)(1 + r^2 v^2)}\right),
+\end{equation}
+and $\Delta_{\mathrm{rest}} := \frac{\sqrt{\alpha}\,\alpha x v^2 \widehat{h}(sv)}{x t^3} = \frac{\sqrt{\alpha}\,\widehat{h}(sv)}{t} \le \min\!\bigl(\frac{s}{3},\, \frac{\sqrt{\alpha}\,\widehat{h}(sv)}{t}\bigr) =: \Delta_{\mathrm{rest}}^{\mathrm{ub}}$. Setting $\delta_{\mathrm{lo}}^{\mathrm{ub}} := \Delta_g^{\mathrm{ub}} + \Delta_{\mathrm{rest}}^{\mathrm{ub}}$ (capped by $\frac{g(v_{\mathrm{lo}})}{v_{\mathrm{lo}}^3 x_{\mathrm{lo}}}$ when $x_{\mathrm{lo}} > 0$) and $\delta_{\mathrm{hi}}^{\mathrm{ub}} := \max(0, \Delta_{\mathrm{rest}}^{\mathrm{ub}} - \Delta_g^{\mathrm{lb}})$, we have $0 \le \frac{\sqrt{\alpha}(\theta_1 - \phi_{\mathrm{lo}})}{x t^3} \le \delta_{\mathrm{lo}}^{\mathrm{ub}}$ and $\frac{\sqrt{\alpha}(\phi_{\mathrm{hi}} - \theta_1)_+}{x t^3} \le \delta_{\mathrm{hi}}^{\mathrm{ub}}$.
+\item \emph{(Normalized phase-loss upper bound $B_n$)} Set $B_n := \frac{\alpha(\bar{c} - \cos\theta_1)}{x(1-x)t^4} \ge 0$, together with $u_{\mathrm{left}} := [\phi_{\mathrm{lo},\mathrm{lo}},\, \max(\phi_{\mathrm{lo},\mathrm{hi}}, \theta_{1,\mathrm{hi}})]$ and $u_{\mathrm{right}} := [\min(\theta_{1,\mathrm{lo}}, \phi_{\mathrm{hi},\mathrm{lo}}),\, \phi_{\mathrm{hi},\mathrm{hi}}]$.
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item \emph{General case:} Since $\bar{c} = \cos\theta_*$ for some $\theta_* \in [\phi_{\mathrm{lo}}, \phi_{\mathrm{hi}}]$, the Mean Value Theorem on $[\theta_*, \theta_1] \subset u_{\mathrm{left}}$ (when $\theta_* \le \theta_1$) or $[\theta_1, \theta_*] \subset u_{\mathrm{right}}$ (when $\theta_* > \theta_1$) gives
+\[
+  B_n \;\le\; \frac{\sqrt{\alpha_{\mathrm{hi}}}}{(1 - x_{\mathrm{hi}})\, t_a}\,
+  \max\!\Bigl(\max(0, \sup_{u_{\mathrm{left}}}\sin u)\,\delta_{\mathrm{lo}}^{\mathrm{ub}},\;
+  \max(0, \sup_{u_{\mathrm{right}}}(-\sin u))\,\delta_{\mathrm{hi}}^{\mathrm{ub}}\Bigr).
+\]
+\item \emph{Monotone cosine case ($\phi_{\mathrm{lo},\mathrm{lo}} + \phi_{\mathrm{hi},\mathrm{hi}} \le 2\pi$ and $\phi_{\mathrm{lo},\mathrm{lo}} \le \pi$):} Here $\bar{c} = \cos\phi_{\mathrm{lo}}$ identically (on $[\phi_{\mathrm{lo}}, \pi]$, $\cos$ decreases, and on $[\pi, \phi_{\mathrm{hi}}]$ it stays $\le \cos(2\pi - \phi_{\mathrm{hi}}) \le \cos\phi_{\mathrm{lo}}$). Using $\cos\phi_{\mathrm{lo}} - \cos\theta_1 = 2\sin(\frac{\theta_1+\phi_{\mathrm{lo}}}{2})\sin(\frac{\theta_1-\phi_{\mathrm{lo}}}{2}) \le \sinc(\frac{\theta_1+\phi_{\mathrm{lo}}}{2})\frac{\theta_1^2 - \phi_{\mathrm{lo}}^2}{2}$ together with $\sinc(u) \le \sinc(u_{\mathrm{half},\mathrm{lo}})$ when $u_{\mathrm{half},\mathrm{lo}} \le \pi$ and $u_{\mathrm{half},\mathrm{hi}} \le 2\pi$ (since $\sinc$ decreases on $[0,\pi]$ and is nonpositive on $[\pi, 2\pi]$), we obtain two bounds on $B_n$ whose minimum is taken:
+\begin{align*}
+  B_n^{(1)} &\;=\; \frac{\delta_{\mathrm{lo}}^{\mathrm{ub}}}{1 - x_{\mathrm{hi}}}\,\min\!\left(\sinc(u_{\mathrm{half},\mathrm{lo}})\,\frac{t_b^2}{2}\!\left(\frac{g(v_{\mathrm{lo}})}{v_{\mathrm{lo}}^3} + \sigma_{\phi}\right),\; \frac{\sqrt{\alpha_{\mathrm{hi}}}\max(0, \sup_{u_{\mathrm{left}}}\sin u)}{t_a}\right), \\
+  B_n^{(2)} &\;=\; \sinc(u_{\mathrm{half},\mathrm{lo}})\left[\frac{3 + 2\sqrt{x_{\mathrm{hi}}(1 - x_{\mathrm{hi}})}}{18}\, t_b^2 + \frac{x_{\mathrm{hi}}^{5/2}}{15(1 - x_{\mathrm{hi}})\alpha_{\mathrm{lo}}}\, t_b^4\right] \qquad (\text{when } sv \le w_*),
+\end{align*}
+where $\sigma_\phi := \frac{\max(0, (r^3 - s^3)_{\mathrm{hi}})}{3(1 + s_{\mathrm{lo}}^2 v_{\mathrm{lo}}^2)}$ when $sv \le w_*$ (from $\theta_r - \theta_s = \alpha\int_{sv}^{rv}\frac{y^2}{1+y^2}\,dy \le \frac{\alpha(r^3 - s^3)v^3}{3(1 + s^2 v^2)}$) and $\sigma_\phi := r_{\mathrm{hi}}^3 \frac{g(v_{\mathrm{lo}})}{v_{\mathrm{lo}}^3}$ otherwise.
+\end{itemize}
+\item \emph{(Three sign-safe lower bounds on $\Phi$)} Every point of $B$ satisfies $\Phi(\alpha, x, t) \ge \max(\Phi_{\mathrm{1B}}, \Phi_{\mathrm{1A}}, \Phi_2)$, where
+\begin{align*}
+  \Phi_{\mathrm{1B}} &\;:=\; |\phi_{e_1}(t)|\bigl(A_n \cos\theta_1 - F_a B_n\bigr) \qquad (\text{all signs of } \cos\theta_1, \bar{c}), \\
+  \Phi_{\mathrm{1A}} &\;:=\; |\phi_{e_1}(t)|\Bigl(\min\bigl(A_{n,\mathrm{lo}} c_{\mathrm{lb}},\, A_{n,\mathrm{hi}} c_{\mathrm{lb}}\bigr) - B_n\Bigr) \qquad (\phi_{\mathrm{lo},\mathrm{hi}} \le \pi,\; c_{\mathrm{lb}} = \cos(\phi_{\mathrm{lo},\mathrm{hi}})), \\
+  \Phi_{2} &\;:=\; \frac{\alpha\,|\phi_{e_1}(t)|}{x(1-x)t^4}\Bigl(\cos\theta_1 - \max\bigl(F_{\mathrm{hi}}\bar{c}_{\mathrm{ub}},\, F_{\mathrm{lo}}\bar{c}_{\mathrm{ub}}\bigr)\Bigr) \qquad (x_{\mathrm{lo}} > 0,\; t_a > 0),
+\end{align*}
+where in $\Phi_2$, $\max(F_{\mathrm{hi}}\bar{c}_{\mathrm{ub}}, F_{\mathrm{lo}}\bar{c}_{\mathrm{ub}})$ equals $F_{\mathrm{hi}}\bar{c}_{\mathrm{ub}}$ when $\bar{c}_{\mathrm{ub}} \ge 0$ and $F_{\mathrm{lo}}\bar{c}_{\mathrm{ub}}$ when $\bar{c}_{\mathrm{ub}} < 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\frac{\partial}{\partial\alpha}[\frac{\alpha}{2}\log(1 + t^2/\alpha)] = \frac{1}{2}[\log(1+u) - \frac{u}{1+u}] > 0$ ($u = t^2/\alpha > 0$) proves $|\phi_{e_1}|$ decreases in $\alpha$; monotonicity in $t$ is immediate. For $A_n$, Lemma~\ref{lem:modulus-sandwich} gives $1 - F_{\mathrm{hi}} \le 1 - F_a \le 1 - F_{\mathrm{lo}} \le \frac{x t^4}{2(\alpha+t^2)}$; dividing by $x(1-x)t^4/\alpha$ yields~\eqref{eq:An-bounds} with $(1-x)$ canceling identically from $A_{n,\mathrm{lo}} = \frac{\alpha(1 - F_{\mathrm{hi}})}{x(1-x)t^4} = \frac{R(\alpha, W)}{2(1 + t^2/\alpha)}$.
+
+(b) Write $\theta_1 - \theta_r = \alpha\int_{rv}^v \frac{y^2}{1+y^2}\,dy$. On $[rv, v]$, $\frac{r^2 v^2}{1+r^2 v^2} \le \frac{y^2}{1+y^2} \le \frac{v^2}{1+v^2}$ and $\frac{y^2}{1+y^2} \le \frac{y^2}{1+r^2 v^2}$; integrating and using $1 - r = \frac{x}{1+r}$ and $1 - r^3 = \frac{x(1+r+r^2)}{1+r}$ yields both inequalities in~\eqref{eq:sdg-bounds}. The bounds on $\Delta_{\mathrm{rest}}$ follow from Lemma~\ref{lem:h-hat}, and $\theta_1 - \phi_{\mathrm{lo}} = (\theta_1 - \theta_r) + \min(\theta_r, \alpha x v^2\widehat{h}(sv)) \le (\theta_1 - \theta_r) + \alpha x v^2\widehat{h}(sv)$ (and $\le \theta_1 = \alpha g(v)$) gives $\delta_{\mathrm{lo}}^{\mathrm{ub}}$, while $(\phi_{\mathrm{hi}} - \theta_1)_+ = (\alpha x v^2\widehat{h}(sv) - (\theta_1 - \theta_r))_+$ gives $\delta_{\mathrm{hi}}^{\mathrm{ub}}$.
+
+(c) The general MVT bound and $B_n^{(1)}$ follow directly from (b) and $\theta_1 + \phi_{\mathrm{lo}} \le \frac{t^3}{\sqrt{\alpha}}(\frac{g(v)}{v^3} + \sigma_\phi)$ (noting $v \mapsto g(v)/v^3$ is decreasing). For $B_n^{(2)}$, when $sv \le w_*$ we proved in Proposition~\ref{prop:large-alpha} that $\frac{\alpha(\theta_1^2 - \phi_{\mathrm{lo}}^2)}{2 x t^4} \le \frac{1-q^2}{18 x} t^2 + \frac{(1-q)x^{3/2}}{30\alpha} t^4$; dividing by $1 - x$ and applying Lemma~\ref{lem:phase-id} ($1 - q^2 = x(1-x)(3 + 2\sqrt{x(1-x)})$ and $1 - q \le 2x$) yields $B_n^{(2)}$ with $x(1-x)$ canceling identically.
+
+(d) The algebraic identities $\cos\theta_1 - F_a\bar{c} = (1 - F_a)\cos\theta_1 - F_a(\bar{c} - \cos\theta_1)$ and $\cos\theta_1 - F_a\bar{c} = (1 - F_a)\bar{c} - (\bar{c} - \cos\theta_1)$ immediately give $\Phi_{\mathrm{1B}}$ and $\Phi_{\mathrm{1A}}$ (since $A_n \ge 0$ and $\bar{c} \ge c_{\mathrm{lb}}$ imply $A_n \bar{c} \ge A_n c_{\mathrm{lb}} \ge \min(A_{n,\mathrm{lo}} c_{\mathrm{lb}}, A_{n,\mathrm{hi}} c_{\mathrm{lb}})$ regardless of the sign of $c_{\mathrm{lb}}$), while $\Phi_2$ is~\eqref{eq:U-peel-def}.
+\end{proof}
+
+\begin{proposition}[{Phase-locked integration on $[T_{\mathrm{split}}, T]$ and rigorous tail bounds on $[T, \infty)$}]\label{prop:phase-tail-cert}
+Fix $[\alpha_{\mathrm{lo}}, \alpha_{\mathrm{hi}}] \times [x_{\mathrm{lo}}, x_{\mathrm{hi}}] \subset [1/2, 128] \times [0, 1/2]$ and a truncation point $T \ge 4.5$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \emph{(Exact affine phase-locking)} For $T > T_{\mathrm{split}} := 8$, substitute $s = \sqrt{\alpha}\, t - \frac{\pi\alpha}{2}$, i.e., $t(\alpha, s) = (s + \frac{\pi\alpha}{2})/\sqrt{\alpha}$ and $dt = ds/\sqrt{\alpha}$. Using $\arctan v = \frac{\pi}{2} - \arctan(1/v)$ for $v = t/\sqrt{\alpha} > 0$, we have the exact identity
+\begin{equation}\label{eq:phase-lock}
+  \theta_1\!\bigl(t(\alpha, s)\bigr) \;=\; s + \alpha\arctan\!\left(\frac{\alpha}{s + \frac{\pi\alpha}{2}}\right),
+\end{equation}
+whose interval width across $[\alpha_{\mathrm{lo}}, \alpha_{\mathrm{hi}}]$ decays as $O(\alpha\Delta\alpha / s)$ as $s \to \infty$. Because $\widetilde{D}_{\alpha,x}^{\mathrm{peel}}(t) \le 0$ on $[8, T]$ and $s(\alpha, t)$ maps $[8, T]$ into $[s_{\min}, s_{\max}] := [\sqrt{\alpha_{\mathrm{lo}}}\cdot 8 - \frac{\pi\alpha_{\mathrm{hi}}}{2},\; \sqrt{\alpha_{\mathrm{hi}}}\cdot T - \frac{\pi\alpha_{\mathrm{lo}}}{2}]$,
+\[
+  \int_8^T \frac{\alpha\,\widetilde{D}_{\alpha,x}^{\mathrm{peel}}(t)}{x(1-x)t^3}\,dt
+  \;\ge\; \frac{1}{\sqrt{\alpha_{\mathrm{lo}}}} \int_{s_{\min}}^{s_{\max}} \min\!\bigl(0,\, t(\alpha, s)\,\Phi(\alpha, x, t(\alpha, s))\bigr)\,ds,
+\]
+where $\theta_1$ is enclosed directly by~\eqref{eq:phase-lock} and $\theta_r$ via $\theta_1 - (\theta_1 - \theta_r)$ using~\eqref{eq:sdg-bounds}, avoiding phase drift across $\alpha$.
+\item \emph{(Rigorous tail bounds on $[T, \infty)$)} Set $r_{\mathrm{lo}} := \sqrt{1 - x_{\mathrm{hi}}}$ and $M_0(T) := \alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2} T^{-\alpha_{\mathrm{lo}}}$. Then
+\[
+  -\int_T^\infty \frac{\alpha\,\min(0, D_{\alpha,a}(t))}{x(1-x)t^3}\,dt
+  \;\le\; \frac{1}{1 - x_{\mathrm{hi}}}\min\bigl(\mathcal{T}_{\mathrm{xfree}},\; \mathcal{T}_{\mathrm{quad}},\; \mathcal{T}_{\mathrm{direct}}\bigr),
+\]
+where:
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item $\mathcal{T}_{\mathrm{xfree}} := \frac{\alpha_{\mathrm{hi}}}{2\alpha_{\mathrm{lo}}} M_0(T) + \frac{\alpha_{\mathrm{hi}}^{3/2}}{(1+r_{\mathrm{lo}})(\alpha_{\mathrm{lo}}+1)} \frac{M_0(T)}{T} + \mathcal{T}_{\mathrm{rest}}$, with $\mathcal{T}_{\mathrm{rest}} := \min(\mathcal{T}_{h_*}, \mathcal{T}_{\mathrm{split}})$, $\mathcal{T}_{h_*} := \frac{\alpha_{\mathrm{hi}}}{\alpha_{\mathrm{lo}}} h_* M_0(T)$, and
+\[
+  \mathcal{T}_{\mathrm{split}} \;:=\;
+  \begin{cases}
+    \alpha_{\mathrm{hi}}\,\alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2}\!\left[\frac{c_{tx}^{1-\alpha_{\mathrm{lo}}}}{3\sqrt{\alpha_{\mathrm{lo}}}(1-\alpha_{\mathrm{lo}})} + \frac{2 c_{tx}^{-\alpha_{\mathrm{lo}}-2}}{\alpha_{\mathrm{lo}}+2}\right] x_{\mathrm{hi}}^{\alpha_{\mathrm{lo}}/2}, & \alpha_{\mathrm{lo}} < 0.99,\; c_{tx} := (6\sqrt{\alpha_{\mathrm{lo}}})^{1/3}, \\
+    \alpha_{\mathrm{hi}}\,\alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2}\,\frac{\sqrt{x_{\mathrm{hi}}}\, T^{1-\alpha_{\mathrm{lo}}}}{3\sqrt{\alpha_{\mathrm{lo}}}(\alpha_{\mathrm{lo}}-1)}, & \alpha_{\mathrm{lo}} > 1.01, \\
+    +\infty, & \text{otherwise};
+  \end{cases}
+\]
+\item $\mathcal{T}_{\mathrm{quad}} := I_{\mathrm{tail}}(\alpha_{\mathrm{lo}})$ (from Proposition~\ref{prop:large-alpha}) whenever $\alpha_{\mathrm{lo}} > 4.1$ (and $+\infty$ otherwise);
+\item $\mathcal{T}_{\mathrm{direct}} := \frac{2\alpha_{\mathrm{hi}}}{x_{\mathrm{lo}}(\alpha_{\mathrm{lo}}+2)}\frac{M_0(T)}{T^2}$ whenever $x_{\mathrm{lo}} > 0$ (and $+\infty$ otherwise).
+\end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) follows immediately from $\theta_1(t) = \alpha(v - \frac{\pi}{2} + \arctan(1/v))$ and monotonicity of integrating a nonpositive function over an enlarged interval with $dt/ds = \alpha^{-1/2} \le \alpha_{\mathrm{lo}}^{-1/2}$.
+
+For part~(b), $|\phi_{e_1}(t)| \le (1 + t^2/\alpha_{\mathrm{lo}})^{-\alpha_{\mathrm{lo}}/2} \le \alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2} t^{-\alpha_{\mathrm{lo}}}$ for all $\alpha \ge \alpha_{\mathrm{lo}}$ and $t > 0$. The direct bound $|D_{\alpha,a}(t)| \le 2|\phi_{e_1}(t)|$ integrates immediately to $\mathcal{T}_{\mathrm{direct}}$, while Proposition~\ref{prop:large-alpha} gives $\mathcal{T}_{\mathrm{quad}}$ for $\alpha_{\mathrm{lo}} > 4$. For $\mathcal{T}_{\mathrm{xfree}}$, write
+\[
+  |D_{\alpha,a}(t)| \;\le\; |\phi_{e_1}(t)|\Bigl[(1 - F_{\mathrm{lo}}) + (\theta_1 - \theta_r) + |\theta_{\mathrm{rest}}|\Bigr].
+\]
+Dividing by $x t^3/\alpha$: (i)~$1 - F_{\mathrm{lo}} \le \frac{x t^4}{2(\alpha+t^2)} \le \frac{x t^2}{2}$ gives $\frac{\alpha}{2t}$, whose integral against $\alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2} t^{-\alpha_{\mathrm{lo}}}$ on $[T,\infty)$ is $\le \frac{\alpha_{\mathrm{hi}}}{2\alpha_{\mathrm{lo}}} M_0(T)$; (ii)~$\theta_1 - \theta_r \le \alpha(1-r)v = \frac{\sqrt{\alpha} x t}{1+r}$ gives $\frac{\alpha^{3/2}}{(1+r)t^2}$, integrating to $\le \frac{\alpha_{\mathrm{hi}}^{3/2}}{(1+r_{\mathrm{lo}})(\alpha_{\mathrm{lo}}+1)} \frac{M_0(T)}{T}$; and (iii)~$|\theta_{\mathrm{rest}}| \le \alpha x v^2\widehat{h}(sv) \le \min(h_* x t^2,\, \frac{x^{3/2} t^3}{3\sqrt{\alpha}})$. Using $h_* x t^2$ integrates to $\mathcal{T}_{h_*}$. Using $\frac{x^{3/2} t^3}{3\sqrt{\alpha}}$ directly on $[T,\infty)$ for $\alpha_{\mathrm{lo}} > 1.01$ integrates to $\mathcal{T}_{\mathrm{split}}$. For $\alpha_{\mathrm{lo}} < 0.99$, splitting at $T_x := c_{tx}/\sqrt{x}$ bounds the $|\theta_{\mathrm{rest}}|$ term on $[T, \max(T, T_x)]$ by $\int_0^{T_x} \frac{\alpha_{\mathrm{hi}}\sqrt{x}}{3\sqrt{\alpha_{\mathrm{lo}}}}\alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2} t^{-\alpha_{\mathrm{lo}}}\,dt$ and bounds the entire integrand on $[\max(T, T_x), \infty)$ via $|D_{\alpha,a}(t)| \le 2|\phi_{e_1}(t)|$ by $\int_{T_x}^\infty \frac{2\alpha_{\mathrm{hi}}}{x t^3}\alpha_{\mathrm{lo}}^{\alpha_{\mathrm{lo}}/2} t^{-\alpha_{\mathrm{lo}}}\,dt$; their sum equals $\mathcal{T}_{\mathrm{split}}$. Dividing by $1 - x \ge 1 - x_{\mathrm{hi}}$ completes the proof.
+\end{proof}
+
+\subsection{Four-Backend Verification Summary and Dyson Constants Table}
+
+We executed and cross-verified the compact-rectangle certificate of Propositions~\ref{prop:pointwise-cert}--\ref{prop:phase-tail-cert} across four independent computational and formal backends:
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item \textbf{Backend A1 (Zero-\texttt{libm} hardware \texttt{FE\_UPWARD} C++17):} Compiled with \texttt{g++ -O3 -std=c++17 -frounding-math -fno-fast-math -fopenmp} on Ubuntu~24.04 Linux. Every transcendental ($\exp, \log, \arctan, \sin, \cos, \mathrm{pow}$) is evaluated by self-contained range reduction and Taylor polynomials using only the five IEEE-754-2008 hardware correctly-rounded primitives ($+, -, \times, /, \sqrt{\cdot}$) under \texttt{FE\_UPWARD}; auditing the compiled binary via \texttt{nm -u} confirms zero undefined external \texttt{libm} transcendental symbols. In $30.57\,\mathrm{s}$ wall time, Backend~A1 certifies $15{,}673$ exact dyadic boxes partitioning $[1/2, 128] \times [0, 1/2]$ with adaptive stopping threshold $\frac{\alpha\mathcal{J}_{11/8}}{1-x} \ge 0.005$, achieving global minimum normalized lower bound $\min \frac{\alpha\mathcal{J}_{11/8}}{1-x} = +0.0050006414$ and global minimum raw lower bound $\min \alpha\mathcal{J}_{11/8} = +0.0025006867$ (attained at $\alpha \in [94, 96], x \in [7/16, 1/2]$)---providing a positivity margin $> 0.0025$ above $0$ and a $25\%$ buffer ($> 0.0005$) above the stated stability constant $c_0 = 1/500 = 0.002$. Positivity $D_{\alpha,x}^{\mathrm{peel}} > 0$ on $(0, 11/8]$ is verified on every box.
+\item \textbf{Backend A2 ($100$-bit outward-rounded \texttt{mpmath.iv}):} Independently replays $773$ boxes from \texttt{cert\_boxes.json} (the $100$ worst normalized-margin boxes, $100$ worst raw-margin boxes, all corner/boundary boxes, and a uniform stride sample covering all $\alpha$-regimes). All $773/773$ boxes pass with $\min \frac{\alpha\mathcal{J}_{11/8}}{1-x} = +0.0050006416$, $\min \alpha\mathcal{J}_{11/8} = +0.0025006917$, and maximum cross-backend discrepancy $\max|\mathrm{LB}_{\mathrm{mpmath}} - \mathrm{LB}_{\mathrm{C++}}| = 5.122 \times 10^{-8}$.
+\item \textbf{Backend B (Pure-stdlib exact-$\Q$ zero-float verifier):} AST-audited to contain zero \texttt{float} calls, zero floating-point literals, and zero imports of \texttt{math}, \texttt{numpy}, \texttt{mpmath}, or \texttt{scipy}. Parses all $15{,}673$ boxes directly into \texttt{fractions.Fraction} and runs an exact-$\Q$ 2D sweep-line across all $1{,}063$ elementary $\alpha$-slabs, proving exact area $255/4$, zero gaps, zero overlaps, and $\mathrm{lb}_{\mathrm{raw}} \ge 1/400 > 1/500$ on every box. It also proves $M(128) > 1/80$ and $w_* \in [1.51499460603,\, 1.51499460605]$ in pure exact-$\Q$ arithmetic.
+\item \textbf{Backend C (Standalone \texttt{Init}-only Lean~4.36.0):} Formalizes $15$ algebraic, structural, and rational lemmas (including Lemma~\ref{lem:phase-id}, the exact modulus factoring identity, Nazarov--Podkorytov monotonicity, the all-$\alpha$ complete-monotonicity invariant step and base case, the Theorem~\ref{thm:main-ge4} rational constants, the Astroid feasibility induction and $3$-point chord dominance, the $p=3$ Edgeworth margin, the Forrester Stein recurrence steps, and the Gamma Stein Hessian negativity), compiling cleanly under \texttt{lean -DwarningAsError=true} with zero \texttt{sorryAx}, zero \texttt{Classical.choice}, and zero \texttt{Lean.ofReduceBool}. (The analytic Fourier and interval-integration chain is verified by the manuscript proofs and Backends~A1, A2, and~B.)
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-2-4}]
+For $\alpha \ge 128$, Proposition~\ref{prop:large-alpha} yields $\alpha\mathcal{J}_{11/8}(\alpha, x) > 1/320 > c_0 = 1/500$ and $D_{\alpha,x}^{\mathrm{peel}}(t) > 0$ on $(0, 11/8]$ for all $x \in (0, 1/2]$. For $\alpha \in [1/2, 128]$, Propositions~\ref{prop:pointwise-cert}--\ref{prop:phase-tail-cert} together with Backends~A1, A2, and~B certify $\alpha\mathcal{J}_{11/8}(\alpha, x) \ge 0.00250068 > c_0 = 1/500$ and $D_{\alpha,x}^{\mathrm{peel}}(t) > 0$ on $(0, 11/8]$ across the exact partition of $[1/2, 128] \times [0, 1/2]$. Combining this with Lemma~\ref{lem:small-r}, Proposition~\ref{prop:NP-elim}, and Lemma~\ref{lem:fourier-2-4} gives~\eqref{eq:thm1-lp} and~\eqref{eq:thm1-log}. Because the right-hand sides vanish if and only if $\|a\|_\infty = 1$, equality holds if and only if $a = \pm e_k$.
+\end{proof}
+
+Table~\ref{tab:dyson} reports certified sharp rank-one moments $\E|X_\alpha|^p$ (and $\E[X_\alpha^2 \log|X_\alpha|]$ at $p=2^+$) alongside the explicit stability prefactors $C_p(11/8)^{2-p} c_0/\alpha$ from Theorem~\ref{thm:main-2-4} across Dyson's three-fold way and higher shape parameters.
+
+\begin{table}[ht]
+\centering
+\caption{Certified sharp rank-one moments $\E|X_\alpha|^p$ (with $p = 2^+$ denoting $\E[X_\alpha^2 \log|X_\alpha|]$) and explicit stability prefactors $\kappa_{\alpha,p} := C_p (11/8)^{2-p} c_0/\alpha$ (or $2c_0/\alpha$ at $p=2^+$) from Theorem~\ref{thm:main-2-4}, where $c_0 = 1/500$.}\label{tab:dyson}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$\alpha$ (Ensemble) & $p = 2^+$ & $p = 2.5$ & $p = 3$ & $p = 3.5$ & $p = 4$ & $p = 6$ \\
+\midrule
+$1/2$ ($\beta=1$, real) & $0.786877855$ & $1.623544810$ & $3.072931534$ & $6.510083049$ & $15$ & $755$ \\
+\quad $\kappa_{1/2,p}$ & $8.0000\times 10^{-3}$ & $5.1033\times 10^{-3}$ & $1.1112\times 10^{-2}$ & $1.2990\times 10^{-2}$ & --- & --- \\
+$1$ ($\beta=2$, complex) & $0.605650234$ & $1.454794347$ & $2.414553294$ & $4.466367271$ & $9$ & $265$ \\
+\quad $\kappa_{1,p}$ & $4.0000\times 10^{-3}$ & $2.5516\times 10^{-3}$ & $5.5560\times 10^{-3}$ & $6.4951\times 10^{-3}$ & --- & --- \\
+$2$ ($\beta=4$, quat.) & $0.494160041$ & $1.352309681$ & $2.030860312$ & $3.351915309$ & $6$ & $110$ \\
+\quad $\kappa_{2,p}$ & $2.0000\times 10^{-3}$ & $1.2758\times 10^{-3}$ & $2.7780\times 10^{-3}$ & $3.2476\times 10^{-3}$ & --- & --- \\
+$5$ & $0.418837100$ & $1.283100507$ & $1.776864592$ & $2.642950267$ & $4.2$ & $45.8$ \\
+$10$ & $0.392212533$ & $1.258569874$ & $1.687568583$ & $2.398696716$ & $3.6$ & $29.2$ \\
+$128$ (large-$\alpha$ border) & $0.366986380$ & $1.235273305$ & $1.603033556$ & $2.169683297$ & $3.046875$ & $16.022949$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Purely Analytic Resolution for All $p \ge 4$ and All $\alpha > 0$}\label{sec:ge4}
+%=============================================================================
+
+We now prove Theorem~\ref{thm:main-ge4} purely analytically for every $\alpha > 0$ and every $p \ge 4$. Extending Pang's $\alpha = 1/2$ proof~\cite{Pang2026} to arbitrary $\alpha > 0$ faces two genuine analytic obstructions: (1)~Pang's proof of complete monotonicity of $W_p$ uses a derivative decomposition with coefficient $2b = 2 - \alpha$, which becomes negative for all $\alpha > 2$; and (2)~Pang's proof of the $5 < q < 7$ kernel inequality $E(v) \le 0$ discards the factor $m(v) = (1+v^2)^{-\alpha/2} \le 1$, which fails for every $\alpha > 1$. We resolve both obstructions by elementary arguments that work uniformly for every $\alpha > 0$.
+
+\subsection{All-$\alpha$ Bilateral Gamma-Difference Envelope}
+
+Recall $Z_\delta^{(\alpha)} = (A - B - \alpha\delta)/\sqrt{\alpha}$ from~\eqref{eq:Z-delta-def}, where $A \sim \mathrm{Gamma}(\alpha\frac{1+\delta}{2}, 1)$ and $B \sim \mathrm{Gamma}(\alpha\frac{1-\delta}{2}, 1)$ are independent, with $\delta = \sum_{i=1}^n a_i^3 \in [-1,1]$.
+
+\begin{lemma}[All-$\alpha$ compound-Poisson $4$-convex envelope]\label{lem:2pt-envelope}
+For every $\alpha > 0$, every $a \in S^{n-1}$ with $\delta = \sum_{i=1}^n a_i^3$, and every $C^2$ function $f : \R \to \R$ of polynomial growth whose second derivative $f''$ is convex,
+\begin{equation}\label{eq:2pt-envelope}
+  \E\bigl[f(S_\alpha(a))\bigr] \;\le\; \E\bigl[f(Z_\delta^{(\alpha)})\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The infinitely divisible random variable $X_\alpha = (G_\alpha - \alpha)/\sqrt{\alpha}$ has zero Gaussian component and Lévy measure $\nu_\alpha(dy) = \alpha \frac{e^{-\sqrt{\alpha}\, y}}{y}\mathbf{1}_{(0,\infty)}(y)\,dy$. Let $R \sim \mathrm{Gamma}(2, 1)$ (unscaled density $r e^{-r}\mathbf{1}_{(0,\infty)}(r)$) and set $\widetilde{R} := R/\sqrt{\alpha}$. Changing variable $y = r/\sqrt{\alpha}$ gives, for any measurable $h \ge 0$,
+\[
+  \int_0^\infty h(y)\,\nu_\alpha(dy)
+  \;=\; \int_0^\infty h\!\left(\frac{r}{\sqrt{\alpha}}\right)\alpha\,\frac{e^{-r}}{r}\,dr
+  \;=\; \alpha\,\E\!\left[\frac{h(\widetilde{R})}{R^2}\right],
+\]
+with the unscaled $R^{-2}$ canceling the linear factor $r$ in the $\mathrm{Gamma}(2,1)$ density. For any $\varepsilon > 0$, define the finite truncated Lévy measures
+\begin{align*}
+  \int h\,d\nu_{0,\varepsilon} &\;:=\; \alpha\,\E\!\left[\frac{\mathbf{1}_{\{R > \varepsilon\}}}{R^2}\sum_{i=1}^n h(a_i \widetilde{R})\right], \\
+  \int h\,d\nu_{1,\varepsilon} &\;:=\; \alpha\,\E\!\left[\frac{\mathbf{1}_{\{R > \varepsilon\}}}{R^2}\left(\frac{1+\delta}{2} h(\widetilde{R}) + \frac{1-\delta}{2} h(-\widetilde{R})\right)\right].
+\end{align*}
+For any random variable $Y$ and $r > 0$, the function $H(s) := s^{-2}\E[f(Y + s r) - f(Y) - s r f'(Y)] = r^2\int_0^1 (1-u)\E[f''(Y + u s r)]\,du$ is convex on $[-1, 1]$ because $f''$ is convex. Therefore $H(a_i) \le \frac{1+a_i}{2}H(1) + \frac{1-a_i}{2}H(-1)$ for each $i$. Multiplying by $a_i^2$ and summing over $i$ (using $\sum a_i^2 = 1$ and $\sum a_i^3 = \delta$) gives
+\begin{align*}
+  \sum_{i=1}^n \E\bigl[f(Y + a_i\widetilde{R}) - f(Y) - a_i\widetilde{R} f'(Y)\bigr]
+  &\;\le\; \frac{1+\delta}{2}\E\bigl[f(Y + \widetilde{R}) - f(Y) - \widetilde{R} f'(Y)\bigr] \\
+  &\quad + \frac{1-\delta}{2}\E\bigl[f(Y - \widetilde{R}) - f(Y) + \widetilde{R} f'(Y)\bigr].
+\end{align*}
+For each $\tau \in [0,1]$, let $\nu_{\tau,\varepsilon} := (1-\tau)\nu_{0,\varepsilon} + \tau\nu_{1,\varepsilon}$ be the convex combination of the two finite measures (total mass $\lambda_\tau := \nu_{\tau,\varepsilon}(\R) \le \alpha(n+1)/\varepsilon^2 < \infty$ and finite mean $\mu_\tau := \int y\,\nu_{\tau,\varepsilon}(dy)$), and let $U_{\tau,\varepsilon} := \sum_{j=1}^{K_\tau} J_j - \mu_\tau$ be the associated centered compound-Poisson variable, where $K_\tau \sim \mathrm{Poisson}(\lambda_\tau)$ and $J_j$ are i.i.d.\ with law $\nu_{\tau,\varepsilon}/\lambda_\tau$. By infinite divisibility, for any $\tau \in [0,1)$ and small $h > 0$, we may couple $U_{\tau+h,\varepsilon}$ and $U_{\tau,\varepsilon}$ via two independent compound-Poisson increments: $U_{\tau,\varepsilon} \stackrel{d}{=} W_\tau + V_0(h)$ and $U_{\tau+h,\varepsilon} \stackrel{d}{=} W_\tau + V_1(h)$, where $W_\tau$ has Lévy measure $(1-\tau-h)\nu_{0,\varepsilon} + \tau\nu_{1,\varepsilon}$ and $V_m(h)$ ($m \in \{0,1\}$) has centered Lévy measure $h\,\nu_{m,\varepsilon}$. Since $\mathbb{P}(V_m(h) = -h\mu_m) = e^{-h\lambda_m} = 1 - h\lambda_m + O(h^2)$ and $\mathbb{P}(V_m(h) \in dy - h\mu_m) = h\,\nu_{m,\varepsilon}(dy) + O(h^2)$, expanding to first order in $h \downarrow 0$ (justified by uniform exponential integrability of $U_{\tau,\varepsilon}$ on $|\theta| < \sqrt{\alpha}/2$, since every jump $|y| \le \widetilde{R}$ has $\E[e^{\theta \widetilde{R}}] < \infty$) gives
+\[
+  \frac{d}{d\tau}\E\bigl[f(U_{\tau,\varepsilon})\bigr]
+  \;=\; \int_\R \E\bigl[f(U_{\tau,\varepsilon} + y) - f(U_{\tau,\varepsilon}) - y f'(U_{\tau,\varepsilon})\bigr]\,(\nu_{1,\varepsilon} - \nu_{0,\varepsilon})(dy) \;\ge\; 0,
+\]
+where the nonnegativity follows directly from integrating the chord inequality above against $\alpha R^{-2}\mathbf{1}_{\{R > \varepsilon\}}$. Therefore $\E[f(U_{0,\varepsilon})] \le \E[f(U_{1,\varepsilon})]$ for every $\varepsilon > 0$. Finally, for all $|\theta| \le \sqrt{\alpha}/2$ and all $\varepsilon > 0$,
+\[
+  \log\E\bigl[e^{\theta U_{m,\varepsilon}}\bigr]
+  \;=\; \int_\R \bigl(e^{\theta y} - 1 - \theta y\bigr)\,\nu_{m,\varepsilon}(dy)
+  \;\le\; \alpha\,\E\!\left[\frac{e^{|\theta|\widetilde{R}} - 1 - |\theta|\widetilde{R}}{R^2}\right] \;<\; \infty,
+\]
+independently of $\varepsilon$, because $e^{u} - 1 - u \le \frac{u^2}{2} e^{|u|}$ and $\sum a_i^2 = 1$. Hence $\{|U_{m,\varepsilon}|^k\}_{\varepsilon > 0}$ is uniformly integrable for every $k \ge 1$. As $\varepsilon \downarrow 0$, $\log\E[e^{it U_{0,\varepsilon}}] \to \log\E[e^{it S_\alpha(a)}]$ and $\log\E[e^{it U_{1,\varepsilon}}] \to \log\E[e^{it Z_\delta^{(\alpha)}}]$ pointwise by dominated convergence, so $U_{0,\varepsilon} \Rightarrow S_\alpha(a)$ and $U_{1,\varepsilon} \Rightarrow Z_\delta^{(\alpha)}$, and uniform integrability yields~\eqref{eq:2pt-envelope}.
+\end{proof}
+
+\subsection{All-$\alpha$ Complete Monotonicity of $W_{p,\alpha}$ and the $4 < p \le 6$ Comparison}
+
+Recall from~\eqref{eq:m-b-def} that $\RePart\E[e^{it Z_\delta^{(\alpha)}}] = m_\alpha(v)\cos(\delta b_\alpha(v))$ and $\mathrm{Im}\,\E[e^{it Z_\delta^{(\alpha)}}] = -m_\alpha(v)\sin(\delta b_\alpha(v))$, where $v = t/\sqrt{\alpha}$, $m_\alpha(v) = (1+v^2)^{-\alpha/2}$, and $b_\alpha(v) = \alpha(v - \arctan v)$. Since $b_\alpha : (0,\infty) \to (0,\infty)$ is a smooth bijection with $b_\alpha'(v) = \frac{\alpha v^2}{1+v^2} > 0$, substituting $x = b_\alpha(v)$ and $u := 1/v = \sqrt{\alpha}/t > 0$ yields the Jacobian weight
+\begin{equation}\label{eq:Wp-alpha-def}
+  W_{p,\alpha}(x) \;:=\; m_\alpha(v)\, t^{-p-1}\,\frac{dt}{dx}
+  \;=\; \alpha^{-p/2 - 1}\, v^{-(p+3)}\,(1 + v^2)^{1 - \alpha/2}
+  \;=\; \alpha^{-p/2 - 1}\, u^{p + 1 + \alpha}\,(1 + u^2)^{1 - \alpha/2}.
+\end{equation}
+
+\begin{lemma}[All-$\alpha$ complete-monotonicity invariant]\label{lem:cm-all-alpha}
+For every $\alpha > 0$ and every $p > 0$, the function $x \mapsto W_{p,\alpha}(x)$ is completely monotone on $(0,\infty)$: $(-1)^k W_{p,\alpha}^{(k)}(x) > 0$ for all $k \ge 0$ and $x > 0$.
+\end{lemma}
+
+\begin{proof}
+Since $u = 1/v$ satisfies $\frac{du}{dx} = -\frac{1}{v^2}\frac{dv}{dx} = -\frac{1+v^2}{\alpha v^4} = -\frac{u^2(1+u^2)}{\alpha}$, the operator $-\frac{d}{dx}$ acts on any monomial $c\, u^a (1 + u^2)^b$ by
+\begin{equation}\label{eq:cm-step}
+\begin{aligned}
+  -\frac{d}{dx}\Bigl[c\, u^a (1 + u^2)^b\Bigr]
+  &\;=\; \frac{c}{\alpha}\,u^2(1+u^2)\Bigl[a u^{a-1}(1+u^2)^b + 2b u^{a+1}(1+u^2)^{b-1}\Bigr] \\
+  &\;=\; \frac{ca}{\alpha}\,u^{a+1}(1+u^2)^b + \frac{c(a+2b)}{\alpha}\,u^{a+3}(1+u^2)^b,
+\end{aligned}
+\end{equation}
+where we expanded $a u^{a+1}(1+u^2)^{b+1} = a u^{a+1}(1+u^2)^b + a u^{a+3}(1+u^2)^b$ before combining with $2b u^{a+3}(1+u^2)^b$. Crucially, the sign condition $\{c > 0,\; a > 0,\; a + 2b > 0\}$ is \emph{never broken} by~\eqref{eq:cm-step}, even when $b < 0$: both resulting terms satisfy $c' > 0$, $a' \in \{a+1, a+3\} > 0$, and $a' + 2b \in \{a+2b+1, a+2b+3\} > 0$. At the base case~\eqref{eq:Wp-alpha-def}, $c_0 = \alpha^{-p/2 - 1} > 0$, $a_0 = p + 1 + \alpha > 0$, and $b_0 = 1 - \alpha/2$, so
+\[
+  a_0 + 2 b_0 \;=\; (p + 1 + \alpha) + (2 - \alpha) \;=\; p + 3 \;>\; 0 \qquad (\forall\, \alpha > 0,\; p > 0),
+\]
+independent of $\alpha$. By induction on $k \ge 0$, $(-1)^k W_{p,\alpha}^{(k)}(x)$ is a finite sum of strictly positive terms of the form $c u^a (1+u^2)^b$, proving complete monotonicity.
+\end{proof}
+
+By Bernstein's theorem~\cite{SSV2012}, $W_{p,\alpha}(x) = \int_0^\infty e^{-sx}\,\rho_{p,\alpha}(ds)$ for a nonzero positive Borel measure $\rho_{p,\alpha}$ on $(0,\infty)$ with $\rho_{p,\alpha}(\{0\}) = \lim_{x\to\infty} W_{p,\alpha}(x) = 0$. Exactly as in~\cite[Section~3]{Pang2026}, this immediately gives three consequences for every $\alpha > 0$ and every $\delta \in [0, 1)$:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=2.2em]
+\item \emph{Cosine integral positivity:} For every $p > 0$ such that the integral converges,
+\begin{equation}\label{eq:cos-pos}
+\begin{aligned}
+  &\int_0^\infty m_\alpha\!\left(\frac{t}{\sqrt{\alpha}}\right)\Bigl[\cos\!\left(\delta b_\alpha\!\left(\frac{t}{\sqrt{\alpha}}\right)\right) - \cos\!\left(b_\alpha\!\left(\frac{t}{\sqrt{\alpha}}\right)\right)\Bigr] t^{-p-1}\,dt \\
+  &\qquad\;=\; \int_0^\infty \left(\frac{s}{s^2+\delta^2} - \frac{s}{s^2+1}\right)\rho_{p,\alpha}(ds) \;>\; 0.
+\end{aligned}
+\end{equation}
+\item \emph{Absolute moments for $0 \le p \le 2$ and $4 \le p \le 6$:} For $0 < p < 2$, $\E|Z_\delta^{(\alpha)}|^p - \E|Z_1^{(\alpha)}|^p$ equals a negative constant times~\eqref{eq:cos-pos}, so $\E|Z_\delta^{(\alpha)}|^p \le \E|Z_1^{(\alpha)}|^p$. For $4 < p < 6$, the first four moments of $Z_\delta^{(\alpha)}$ are $\E[Z_\delta^{(\alpha)}] = 0$, $\E[(Z_\delta^{(\alpha)})^2] = 1$, $\E[(Z_\delta^{(\alpha)})^4] = 3 + \frac{6}{\alpha}$---both even moments being \emph{independent of $\delta$}. Using $|y|^p = c_p \int_0^\infty (\cos(ty) - 1 + \frac{1}{2}t^2 y^2 - \frac{1}{24}t^4 y^4)t^{-p-1}\,dt$ with $c_p < 0$, subtracting $Z_1^{(\alpha)}$ from $Z_\delta^{(\alpha)}$ cancels all polynomial terms and gives $\E|Z_\delta^{(\alpha)}|^p - \E|Z_1^{(\alpha)}|^p = c_p \cdot \text{\eqref{eq:cos-pos}} < 0$ for all $\delta \in [0, 1)$ and $4 < p < 6$ (and by dominated convergence at $p = 6$, with strictness also at $p=6$ since $\E[(Z_\delta^{(\alpha)})^6] = 15 + \frac{90}{\alpha} + \frac{40\delta^2}{\alpha} + \frac{120}{\alpha^2}$ is strictly increasing in $\delta^2$).
+\item \emph{Signed moments for $1 \le q \le 3$:} For $1 < q < 3$, $y|y|^{q-1} = D_q^{-1}\int_0^\infty (\sin(ty) - ty)t^{-q-1}\,dt$ with $D_q < 0$, so
+\[
+  \E\bigl[Z_1^{(\alpha)}|Z_1^{(\alpha)}|^{q-1}\bigr] - \delta\,\E\bigl[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}\bigr]
+  \;=\; -D_q^{-1}\int_0^\infty \frac{s^2(1-\delta^2)}{(s^2+1)(s^2+\delta^2)}\,\rho_{q,\alpha}(ds) \;\ge\; 0,
+\]
+and likewise $\E[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}] \ge 0$, extending to $[1,3]$ by continuity.
+\end{enumerate}
+
+\subsection{Elementary $3$-Case Proof of the $5 \le q \le 7$ Signed-Moment Step for All $\alpha > 0$}
+
+For $5 < q < 7$, let $J_q := \int_0^\infty (\sin s - s + \frac{1}{6}s^3 - \frac{1}{120}s^5)s^{-q-1}\,ds$. Since $\sin s - s + \frac{1}{6}s^3 - \frac{1}{120}s^5 = -\frac{1}{6}\int_0^s (s-u)^3(u - \sin u)\,du < 0$ for all $s > 0$, we have $J_q < 0$, and $y|y|^{q-1} = J_q^{-1}\int_0^\infty (\sin(ty) - ty + \frac{1}{6}t^3 y^3 - \frac{1}{120}t^5 y^5)t^{-q-1}\,dt$ for all $y \in \R$. The cumulants of $Z_\delta^{(\alpha)}$ are $\kappa_2 = 1$, $\kappa_3 = \frac{2\delta}{\sqrt{\alpha}}$, $\kappa_4 = \frac{6}{\alpha}$, $\kappa_5 = \frac{24\delta}{\alpha^{3/2}}$, so $\E[(Z_\delta^{(\alpha)})^3] = \frac{2\delta}{\sqrt{\alpha}}$ and $\E[(Z_\delta^{(\alpha)})^5] = \frac{4\delta}{\sqrt{\alpha}}(5 + \frac{6}{\alpha})$. Applying Fubini's theorem to $Z_1^{(\alpha)}$ and $Z_\delta^{(\alpha)}$ (using $\E[\sin(t Z_\delta^{(\alpha)})] = -m_\alpha(v)\sin(\delta b_\alpha(v))$ with $v = t/\sqrt{\alpha}$) and forming the difference yields
+\begin{align*}
+  &\E\bigl[Z_1^{(\alpha)}|Z_1^{(\alpha)}|^{q-1}\bigr] - \delta\,\E\bigl[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}\bigr] \\
+  &\quad\;=\; \frac{1}{J_q}\int_0^\infty \Bigl[-m_\alpha(v)\bigl(\sin b_\alpha(v) - \delta\sin(\delta b_\alpha(v))\bigr) \\
+  &\qquad\qquad\qquad + (1 - \delta^2)\!\left(\frac{\alpha}{3}v^3 - \frac{\alpha(5\alpha+6)}{30}v^5\right)\Bigr] t^{-q-1}\,dt.
+\end{align*}
+Now introduce $R_\delta(x) := \sin x - \delta\sin(\delta x) - (1-\delta^2)x + \frac{1-\delta^4}{6}x^3$. Direct Laplace integration ($\int_0^\infty e^{-sx}\sin(cx)\,dx = \frac{c}{s^2+c^2}$, $\int_0^\infty x e^{-sx}\,dx = s^{-2}$, $\int_0^\infty x^3 e^{-sx}\,dx = 6s^{-4}$) gives
+\begin{align*}
+  \int_0^\infty e^{-sx} R_\delta(x)\,dx
+  &\;=\; \frac{1}{s^2+1} - \frac{\delta^2}{s^2+\delta^2} - \frac{1-\delta^2}{s^2} + \frac{1-\delta^4}{s^4} \\
+  &\;=\; \frac{(1-\delta^2)\bigl[(1+\delta^2+\delta^4)s^2 + \delta^2(1+\delta^2)\bigr]}{s^4(s^2+1)(s^2+\delta^2)} \;\ge\; 0
+\end{align*}
+for all $s > 0$. By Lemma~\ref{lem:cm-all-alpha} and Bernstein's theorem, $\int_0^\infty m_\alpha(v) R_\delta(b_\alpha(v))\, t^{-q-1}\,dt = \int_0^\infty W_{q,\alpha}(x) R_\delta(x)\,dx \ge 0$, so $-\int_0^\infty m_\alpha(v) R_\delta(b_\alpha(v))\, t^{-q-1}\,dt \le 0$. Substituting $\sin b_\alpha - \delta\sin(\delta b_\alpha) = R_\delta(b_\alpha) + (1-\delta^2)b_\alpha - \frac{1-\delta^4}{6}b_\alpha^3$ into the bracket above separates it into $-m_\alpha(v) R_\delta(b_\alpha(v)) + (1 - \delta^2) E_{\alpha,\delta}(v)$, where
+\[
+  E_{\alpha,\delta}(v) \;:=\; \frac{\alpha}{3}v^3 - \frac{\alpha(5\alpha+6)}{30}v^5 - m_\alpha(v)\,b_\alpha(v) + \frac{1+\delta^2}{6}\,m_\alpha(v)\,b_\alpha(v)^3.
+\]
+Since $0 \le \delta \le 1$ and $m_\alpha(v) b_\alpha(v)^3 \ge 0$, replacing $\frac{1+\delta^2}{6}$ by $\frac{1}{3}$ yields $E_{\alpha,\delta}(v) \le E_\alpha(v)$ uniformly in $\delta \in [0, 1]$, where
+\begin{equation}\label{eq:E-alpha-def}
+  \frac{E_\alpha(v)}{\alpha} \;:=\; \frac{v^3}{3} - \frac{\alpha + 6/5}{6}\,v^5 - m_\alpha(v)\,g(v) + \frac{\alpha^2}{3}\,m_\alpha(v)\,g(v)^3.
+\end{equation}
+Because $J_q < 0$, both $-J_q^{-1}\int_0^\infty m_\alpha(v) R_\delta(b_\alpha(v))\,t^{-q-1}\,dt \ge 0$ and $(1-\delta^2)J_q^{-1}\int_0^\infty E_{\alpha,\delta}(v)\,t^{-q-1}\,dt \ge (1-\delta^2)J_q^{-1}\int_0^\infty E_\alpha(v)\,t^{-q-1}\,dt$. Hence proving $E_\alpha(v) \le 0$ for all $\alpha > 0$ and all $v > 0$ establishes $\delta\E[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}] \le \E[Z_1^{(\alpha)}|Z_1^{(\alpha)}|^{q-1}]$ for all $5 < q < 7$ (and for $5 \le q \le 7$ by dominated convergence).
+
+\begin{lemma}[Elementary $3$-case kernel inequality for all $\alpha > 0$]\label{lem:E-alpha-neg}
+For every $\alpha > 0$ and every $v > 0$, $E_\alpha(v) < 0$.
+\end{lemma}
+
+\begin{proof}
+Set $s := v^2 > 0$ and $b := b_\alpha(v) = \alpha g(v) > 0$, so that
+\[
+  \frac{E_\alpha(v)}{\alpha} \;=\; \left(\frac{v^3}{3} - \frac{\alpha + 6/5}{6}\,v^5\right) - m_\alpha(v)\,g(v)\!\left(1 - \frac{b^2}{3}\right).
+\]
+We partition $(\alpha, v) \in (0,\infty)^2$ into three exhaustive cases.
+
+\medskip\noindent\textbf{Case 1: $s \le \frac{2}{\alpha + 6/5}$.}
+Set $\lambda := \frac{\alpha s}{2}$; then $0 < \lambda < 1$ and $0 < s < \frac{5}{3}$. Since $\log(1+s) \le s$ and $e^{-\lambda} \ge 1 - \lambda > 0$, we have $m_\alpha(v) = (1+s)^{-\alpha/2} \ge 1 - \lambda$. Similarly, $g(v) = \int_0^v \frac{y^2}{1+y^2}\,dy \ge \int_0^v (y^2 - y^4)\,dy = v^3(\frac{1}{3} - \frac{s}{5}) > 0$. Multiplying these two positive lower bounds yields
+\[
+  m_\alpha(v)\,g(v) \;\ge\; (1 - \lambda)\!\left(\frac{1}{3} - \frac{s}{5}\right)v^3
+  \;=\; \frac{v^3}{3} - \frac{\alpha + 6/5}{6}\,v^5 + \frac{\alpha v^7}{10}.
+\]
+On the other hand, $m_\alpha(v) \le 1$, $g(v) \le v^3/3$, and $\alpha v^2 = 2\lambda < 2$ give
+\[
+  \frac{\alpha^2}{3}\,m_\alpha(v)\,g(v)^3 \;\le\; \frac{\alpha^2 v^9}{81} \;<\; \frac{2}{81}\,\alpha v^7.
+\]
+Combining the two displays yields
+\[
+  \frac{E_\alpha(v)}{\alpha} \;<\; \left(-\frac{1}{10} + \frac{2}{81}\right)\alpha v^7 \;=\; -\frac{61}{810}\,\alpha v^7 \;<\; 0.
+\]
+
+\medskip\noindent\textbf{Case 2a: $s > \frac{2}{\alpha + 6/5}$ and $b \le \sqrt{3}$.}
+Here $\frac{v^3}{3} - \frac{\alpha + 6/5}{6}v^5 = \frac{v^3}{6}(2 - (\alpha + 6/5)s) < 0$ and $-m_\alpha(v) g(v)(1 - b^2/3) \le 0$, so $E_\alpha(v) < 0$ immediately.
+
+\medskip\noindent\textbf{Case 2b: $s > \frac{2}{\alpha + 6/5}$ and $b > \sqrt{3}$.}
+Since $g(v) \le v^3/3$, the assumption $\alpha g(v) > \sqrt{3}$ implies $\alpha v^3 > 3\sqrt{3}$, i.e., $\alpha^2 s^3 > 27$. By the three-term AM--GM inequality,
+\[
+  \left(\alpha + \frac{6}{5}\right)s \;=\; \frac{\alpha s}{2} + \frac{\alpha s}{2} + \frac{6 s}{5}
+  \;\ge\; 3\left(\frac{3}{10}\,\alpha^2 s^3\right)^{1/3}
+  \;>\; 3\left(\frac{81}{10}\right)^{1/3} \;>\; 6,
+\]
+because $27 \cdot \frac{81}{10} = \frac{2187}{10} > 216 = 6^3$. Consequently $(\alpha + \frac{6}{5})s - 2 > \frac{2}{3}(\alpha + \frac{6}{5})s > \frac{2}{3}\alpha s$, so
+\[
+  \frac{\alpha + 6/5}{6}\,v^5 - \frac{v^3}{3} \;=\; \frac{(\alpha + 6/5)s - 2}{6}\,v^3 \;>\; \frac{\alpha}{9}\,v^5.
+\]
+Discarding the negative term $-m_\alpha(v) g(v) < 0$, it suffices to show that $R := 3\alpha m_\alpha(v) g(v)^3 / v^5 \le 1$. Using the elementary bound $\max_{z \ge 0} z e^{-cz} = \frac{1}{ce}$ (for any $c > 0$):
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item If $v \le \sqrt{3}$ ($s \le 3$): since $u \mapsto u^{-1}\log(1+u)$ is decreasing, $\log(1+s) \ge \frac{\log 4}{3} s$, so $m_\alpha(v) \le e^{-\frac{\log 4}{6}\alpha s}$. Using $g(v) \le v^3/3$ gives
+\[
+  R \;\le\; \frac{1}{9}\, s\,(\alpha s)\,e^{-\frac{\log 4}{6}\alpha s}
+  \;\le\; \frac{3}{9}\cdot\frac{6}{e\log 4} \;=\; \frac{2}{e\log 4} \;<\; 0.531 \;<\; 1.
+\]
+\item If $v \ge \sqrt{3}$ ($s \ge 3$): $m_\alpha(v) \le 4^{-\alpha/2} = e^{-\frac{\log 4}{2}\alpha}$ and $g(v) \le v$ give
+\[
+  R \;\le\; \frac{3}{s}\,\alpha\,e^{-\frac{\log 4}{2}\alpha}
+  \;\le\; \frac{3}{3}\cdot\frac{2}{e\log 4} \;=\; \frac{2}{e\log 4} \;<\; 0.531 \;<\; 1.
+\]
+\end{itemize}
+In all three cases $E_\alpha(v) < 0$, completing the proof.
+\end{proof}
+
+\subsection{All-$\alpha$ Bilateral Gamma Stein Recurrence and Proof of Theorem~\ref{thm:main-ge4}}
+
+\begin{lemma}[All-$\alpha$ bilateral Gamma-difference Stein identity]\label{lem:stein-rec}
+For every $\alpha > 0$, every $\delta \in [0, 1]$, and every $C^2$ function $f : \R \to \R$ of polynomial growth,
+\begin{equation}\label{eq:bilateral-stein}
+  \E\bigl[Z_\delta^{(\alpha)} f(Z_\delta^{(\alpha)})\bigr]
+  \;=\; \E\!\left[f'(Z_\delta^{(\alpha)}) + \frac{1}{\alpha}\Bigl(Z_\delta^{(\alpha)} + \sqrt{\alpha}\,\delta\Bigr) f''(Z_\delta^{(\alpha)})\right].
+\end{equation}
+In particular, for every $p > 3$ and $q > 3$,
+\begin{align}
+  \E|Z_\delta^{(\alpha)}|^p
+  &\;=\; (p-1)\!\left(1 + \frac{p-2}{\alpha}\right)\E|Z_\delta^{(\alpha)}|^{p-2}
+       + \frac{(p-1)(p-2)}{\sqrt{\alpha}}\,\delta\,\E\bigl[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{p-4}\bigr], \label{eq:rec-abs} \\
+  \delta\,\E\bigl[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}\bigr]
+  &\;=\; (q-1)\!\left(1 + \frac{q-2}{\alpha}\right)\delta\,\E\bigl[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-3}\bigr]
+       + \frac{(q-1)(q-2)}{\sqrt{\alpha}}\,\delta^2\,\E|Z_\delta^{(\alpha)}|^{q-3}. \label{eq:rec-sgn}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First take $\delta \in [0, 1)$, so both shapes $\beta_+ = \alpha\frac{1+\delta}{2} > 0$ and $\beta_- = \alpha\frac{1-\delta}{2} > 0$ are positive. For any $G \sim \mathrm{Gamma}(\beta, 1)$ with $\beta > 0$, integration by parts against the density $x^{\beta-1}e^{-x}$ gives the elementary Gamma Stein identity $\E[(G - \beta)h(G)] = \E[G h'(G)]$. Writing $Z_\delta^{(\alpha)} = \alpha^{-1/2}((A - \beta_+) - (B - \beta_-))$ and applying this identity once to $A$ and once to $B$ gives
+\[
+  \E\bigl[Z_\delta^{(\alpha)} f(Z_\delta^{(\alpha)})\bigr]
+  \;=\; \frac{1}{\alpha}\E\bigl[(A + B) f'(Z_\delta^{(\alpha)})\bigr]
+  \;=\; \E\bigl[f'(Z_\delta^{(\alpha)})\bigr] + \frac{1}{\alpha}\E\Bigl[\bigl((A-\beta_+) + (B-\beta_-)\bigr) f'(Z_\delta^{(\alpha)})\Bigr].
+\]
+Applying the Gamma Stein identity a second time (noting $\frac{\partial Z_\delta^{(\alpha)}}{\partial A} = +\alpha^{-1/2}$ and $\frac{\partial Z_\delta^{(\alpha)}}{\partial B} = -\alpha^{-1/2}$) yields
+\[
+  \frac{1}{\alpha}\E\Bigl[\bigl((A-\beta_+) + (B-\beta_-)\bigr) f'(Z_\delta^{(\alpha)})\Bigr]
+  \;=\; \frac{1}{\alpha^{3/2}}\E\bigl[(A - B) f''(Z_\delta^{(\alpha)})\bigr]
+  \;=\; \frac{1}{\alpha}\E\Bigl[\bigl(Z_\delta^{(\alpha)} + \sqrt{\alpha}\,\delta\bigr) f''(Z_\delta^{(\alpha)})\Bigr],
+\]
+proving~\eqref{eq:bilateral-stein} for $\delta \in [0,1)$, and at $\delta = 1$ by letting $\delta \uparrow 1$ (dominated by $A + B + \alpha$ where $A+B \sim \mathrm{Gamma}(\alpha, 1)$ independently of $\delta$). Substituting $f(z) = z|z|^{p-2}$ (for $p > 3$) yields~\eqref{eq:rec-abs}, and substituting $f(z) = |z|^{q-1}$ (for $q > 3$) and multiplying by $\delta$ yields~\eqref{eq:rec-sgn}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-ge4}]
+Because $Z_{-\delta}^{(\alpha)} \stackrel{d}{=} -Z_\delta^{(\alpha)}$, it suffices to compare $Z_\delta^{(\alpha)}$ with $Z_1^{(\alpha)} \stackrel{d}{=} X_\alpha$ for $\delta \in [0, 1]$. From Lemma~\ref{lem:cm-all-alpha} and Lemma~\ref{lem:E-alpha-neg}, we already have:
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item $\E|Z_\delta^{(\alpha)}|^p \le \E|Z_1^{(\alpha)}|^p$ for $p \in [0,2]$ and $p \in [4,6]$ (strict for $p \in (4,6]$ when $\delta < 1$);
+\item $\delta\E[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}] \le \E[Z_1^{(\alpha)}|Z_1^{(\alpha)}|^{q-1}]$ for $q \in [1,3]$ and $q \in [5,7]$.
+\end{itemize}
+Because all coefficients in~\eqref{eq:rec-abs}--\eqref{eq:rec-sgn} are strictly positive and $\delta^2 \le 1$, we close all $p \ge 4$ by a self-contained induction:
+\begin{enumerate}[label=\textbf{(\arabic*)},nosep,leftmargin=2.2em]
+\item \emph{Extension of signed comparison to $[3, 7]$:} For $q \in (3, 5]$, we have $q - 2 \in (1, 3]$ and $q - 3 \in (0, 2]$, so both terms on the right-hand side of~\eqref{eq:rec-sgn} are maximized at $\delta = 1$ (since $\delta^2 \le 1$ and $\E|Z_\delta^{(\alpha)}|^{q-3} \le \E|Z_1^{(\alpha)}|^{q-3}$). Combined with $[5, 7]$, this establishes $\delta\E[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}] \le \E[Z_1^{(\alpha)}|Z_1^{(\alpha)}|^{q-1}]$ for all $q \in [3, 7]$.
+\item \emph{Extension of absolute comparison to $[4, 8]$:} For $p \in (6, 8]$, we have $p - 2 \in (4, 6]$ and $p - 3 \in (3, 5]$. Substituting these bounds into~\eqref{eq:rec-abs} gives $\E|Z_\delta^{(\alpha)}|^p \le \E|Z_1^{(\alpha)}|^p$, with \emph{strict} inequality whenever $\delta < 1$ because $(p-1)(1 + \frac{p-2}{\alpha}) > 0$ and $\E|Z_\delta^{(\alpha)}|^{p-2} < \E|Z_1^{(\alpha)}|^{p-2}$ on $(4, 6]$.
+\item \emph{Inductive step:} Suppose for some integer $k \ge 0$ that $\delta\E[Z_\delta^{(\alpha)}|Z_\delta^{(\alpha)}|^{q-1}] \le \E[Z_1^{(\alpha)}|Z_1^{(\alpha)}|^{q-1}]$ holds for all $q \in [3, 7+2k]$ and $\E|Z_\delta^{(\alpha)}|^p \le \E|Z_1^{(\alpha)}|^p$ holds for all $p \in [4, 8+2k]$ (strict on $(4, 8+2k]$ when $\delta < 1$). Then for $q \in (7+2k, 9+2k]$, $q - 2 \in (5+2k, 7+2k]$ and $q - 3 \in (4+2k, 6+2k]$, so~\eqref{eq:rec-sgn} extends the signed bound to $[3, 9+2k]$. Next, for $p \in (8+2k, 10+2k]$, $p - 2 \in (6+2k, 8+2k] \subset (4, 8+2k]$ and $p - 3 \in (5+2k, 7+2k]$, so~\eqref{eq:rec-abs} extends the absolute bound to $[4, 10+2k]$, preserving strictness for $\delta < 1$ via the first term. Induction on $k \ge 0$ yields $\E|Z_\delta^{(\alpha)}|^p \le \E|Z_1^{(\alpha)}|^p$ for all $p \ge 4$, strictly for all $p > 4$ when $\delta < 1$.
+\end{enumerate}
+
+Combining this with Lemma~\ref{lem:2pt-envelope} applied to $f(x) = |x|^p$ (whose second derivative $p(p-1)|x|^{p-2}$ is convex for all $p \ge 3$) gives $\E|S_\alpha(a)|^p \le \E|Z_{|\delta|}^{(\alpha)}|^p \le \E|X_\alpha|^p$. At $p = 4$, direct expansion gives $\E[S_\alpha(a)^4] = 3(\sum a_i^2)^2 + \frac{6}{\alpha}\sum a_i^4 = 3 + \frac{6}{\alpha}\sum a_i^4 \le 3 + \frac{6}{\alpha}$, with equality iff $\sum a_i^4 = 1$, i.e., $a = \pm e_k$. For $p > 4$, strictness forces $1 = |\delta| = |\sum a_i^3| \le \sum |a_i|^3 \le \sum a_i^2 = 1$, again forcing $a = \pm e_k$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dyson}]
+For $\beta \in \{1, 2, 4\}$, let $\lambda_1,\dots,\lambda_n \in \R$ be the eigenvalues of $M$ (normalized by $a_i = \lambda_i / \|M\|_F \in S^{n-1}$). By unitary/orthogonal/symplectic invariance of the $\mathbb{F}_\beta$-Gaussian vector $G$, $\langle G, M G\rangle - \tr M \stackrel{d}{=} \|M\|_F \sum_{i=1}^n a_i (|G_i|^2 - 1)$. Since $|G_i|^2$ is the sum of $\beta$ independent $\mathcal{N}(0, 1/\beta)^2$ variables, we have $\frac{\beta}{2}|G_i|^2 \sim \mathrm{Gamma}(\beta/2, 1)$, whence $\sqrt{\frac{\beta}{2}}(|G_i|^2 - 1) \stackrel{d}{=} X_{\beta/2}$ with $\alpha = \beta/2 \in \{1/2, 1, 2\} \subset [1/2, \infty)$. Applying Theorem~\ref{thm:main-2-4} for $p \in (2,4)$ and $p = 2^+$ and Theorem~\ref{thm:main-ge4} for $p \ge 4$ proves~\eqref{eq:dyson-lp} and the equality characterization $\operatorname{rank}(M) = 1$ (equivalently $a = \pm e_k$).
+\end{proof}
+
+%=============================================================================
+\section{Purely Analytic Astroid Envelope and Gamma Stein Hessian}\label{sec:astroid-hessian}
+%=============================================================================
+
+\subsection{Proof of Theorem~\ref{thm:astroid} (Astroid Gamma--Gaussian Envelope)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:astroid}]
+\textbf{(a)} Let $S_+ := \sum_{a_i > 0} a_i^2$ and $S_- := \sum_{a_i < 0} a_i^2$, so $S_+ + S_- = 1$. Since $0 \le a_i \le \sqrt{S_+}$ for $a_i > 0$, we have $p_+ = \sum_{a_i > 0} a_i^3 \le \sqrt{S_+}\sum_{a_i > 0} a_i^2 = S_+^{3/2}$, i.e., $p_+^{2/3} \le S_+$. Likewise $p_-^{2/3} \le S_-$. Adding gives $p_+^{2/3} + p_-^{2/3} \le S_+ + S_- = 1$, so $(p_+, p_-) \in \mathcal{A}$ and $p_+ + p_- \le p_+^{2/3} + p_-^{2/3} \le 1$.
+
+\medskip\noindent\textbf{(b)} Retain the convex jump function $H(s) = s^{-2}\E[f(Y + sr) - f(Y) - sr f'(Y)]$ from Lemma~\ref{lem:2pt-envelope}, with $H(0) = \frac{1}{2}r^2 \E[f''(Y)]$. Instead of applying a single chord across $[-1, 1]$, apply separate chords on $[0, 1]$ and $[-1, 0]$:
+\[
+  H(a_i) \;\le\;
+  \begin{cases}
+    a_i H(1) + (1 - a_i) H(0), & a_i \in [0, 1], \\
+    |a_i| H(-1) + (1 - |a_i|) H(0), & a_i \in [-1, 0].
+  \end{cases}
+\]
+Weighting by $a_i^2$ and summing over $i = 1,\dots,n$ yields
+\begin{equation}\label{eq:3pt-chord}
+  \sum_{i=1}^n a_i^2 H(a_i)
+  \;\le\; p_+ H(1) + p_- H(-1) + (1 - p_+ - p_-) H(0).
+\end{equation}
+Moreover, by midpoint convexity $2H(0) \le H(1) + H(-1)$ and $1 - p_+ - p_- \ge 0$, writing $\delta = p_+ - p_-$,
+\begin{equation}\label{eq:3pt-dominates-2pt}
+  p_+ H(1) + p_- H(-1) + (1 - p_+ - p_-) H(0)
+  \;\le\; \frac{1+\delta}{2} H(1) + \frac{1-\delta}{2} H(-1).
+\end{equation}
+Now notice that for $\widetilde{R} = R/\sqrt{\alpha}$ with $R \sim \mathrm{Gamma}(2,1)$, $\alpha\E[R^{-2} \cdot \frac{1}{2}\widetilde{R}^2] = \frac{1}{2}$, so the $H(0)$ term is precisely the Gaussian diffusion generator $\frac{1}{2}(1 - p_+ - p_-)\E[f''(Y)]$. Explicitly, let $\nu_{p_+,p_-,\varepsilon}$ be the finite measure $\int h\,d\nu_{p_+,p_-,\varepsilon} := \alpha\E[R^{-2}\mathbf{1}_{\{R>\varepsilon\}}(p_+ h(\widetilde{R}) + p_- h(-\widetilde{R}))]$ and define the interpolating family $W_{\tau,\varepsilon} := \widetilde{U}_{\tau,\varepsilon} + \sqrt{\tau\sigma_\varepsilon^2}\, Z$, where $\widetilde{U}_{\tau,\varepsilon}$ has centered compound-Poisson Lévy measure $(1-\tau)\nu_{0,\varepsilon} + \tau\nu_{p_+,p_-,\varepsilon}$, $Z \sim \mathcal{N}(0,1)$ is independent, and $\sigma_\varepsilon^2 := (1 - p_+ - p_-)\,\alpha\E[R^{-2}\mathbf{1}_{\{R>\varepsilon\}}\widetilde{R}^2] = (1 - p_+ - p_-)\mathbb{P}(R > \varepsilon)$. By the same compound-Poisson coupling as Lemma~\ref{lem:2pt-envelope} combined with the heat-equation derivative $\frac{d}{d\tau}\E[f(Y + \sqrt{\tau}\sigma_\varepsilon Z)] = \frac{1}{2}\sigma_\varepsilon^2\E[f''(Y + \sqrt{\tau}\sigma_\varepsilon Z)]$, we have $\frac{d}{d\tau}\E[f(W_{\tau,\varepsilon})] \ge 0$ by~\eqref{eq:3pt-chord}. Letting $\varepsilon \downarrow 0$ (where $\sigma_\varepsilon^2 \to 1 - p_+ - p_-$ and uniform exponential moments hold on $|\theta| \le \sqrt{\alpha}/2$) gives the first inequality in~\eqref{eq:astroid-dom}; interpolating identically from $(\nu_{p_+,p_-,\varepsilon}, \sigma_\varepsilon^2)$ to $(\nu_{1,\varepsilon}, 0)$ via~\eqref{eq:3pt-dominates-2pt} gives the second.
+
+\medskip\noindent\textbf{(c)} For any $(p_+, p_-) \in \mathcal{A}$ and $s \ge 0$ with $(p_+ + s, p_- + s) \in \mathcal{A}$, the generator difference from $(p_+, p_-)$ to $(p_+ + s, p_- + s)$ is $s(H(1) + H(-1) - 2H(0)) \ge 0$ by midpoint convexity of $H$. Thus $s \mapsto \E[f(Y_{p_+ + s, p_- + s}^{(\alpha)})]$ is nondecreasing along $+45^\circ$ rays until hitting the upper astroid boundary $p_+^{2/3} + p_-^{2/3} = 1$, parameterized by $p_+ = t^{3/2}, p_- = (1-t)^{3/2}$ for $t \in [0,1]$. When $f$ is even, $Y_\alpha^*(1-t) \stackrel{d}{=} -Y_\alpha^*(t)$ reduces $t$ to $[1/2, 1]$.
+
+Finally, $Y_\alpha^*(t)$ has cumulants $\kappa_1 = 0$, $\kappa_2 = 1$, $\kappa_3(t) = \frac{2}{\sqrt{\alpha}}(t^{3/2} - (1-t)^{3/2})$, and $\kappa_4(t) = \frac{6}{\alpha}(t^{3/2} + (1-t)^{3/2})$. For $Z \sim \mathcal{N}(0,1)$ with Hermite polynomials $H_4(z) = z^4 - 6z^2 + 3$ and $H_6(z) = z^6 - 15z^4 + 45z^2 - 15$, direct Gaussian integration yields $\E[|Z|^3 H_4(Z)] = \frac{6\sqrt{2}}{\sqrt{\pi}}$ and $\E[|Z|^3 H_6(Z)] = -\frac{6\sqrt{2}}{\sqrt{\pi}}$. Hence the $O(\alpha^{-1})$ Edgeworth coefficient $h_3(t) := \frac{\alpha}{24}\kappa_4(t)\E[|Z|^3 H_4(Z)] + \frac{\alpha}{72}\kappa_3(t)^2\E[|Z|^3 H_6(Z)]$ equals
+\[
+  h_3(t) \;=\; \frac{\sqrt{2}}{6\sqrt{\pi}}\Bigl[9\bigl(t^{3/2} + (1-t)^{3/2}\bigr) - 2\bigl(t^{3/2} - (1-t)^{3/2}\bigr)^2\Bigr].
+\]
+Setting $u = \sqrt{t} \in [1/\sqrt{2}, 1]$ and $v = \sqrt{1-t} \in [0, 1/\sqrt{2}]$ (so $u^2 + v^2 = 1$, $u \ge v$, $u^3 - v^3 = (u-v)(1+uv)$), differentiating in $t$ yields
+\[
+  h_3'(t) \;=\; \frac{\sqrt{2}}{4\sqrt{\pi}}(u - v)\bigl[9 - 4(u+v)(1+uv)\bigr].
+\]
+Since $u + v \le \sqrt{2}$ and $uv \le 1/2$, we have $4(u+v)(1+uv) \le 6\sqrt{2} < 9$ (as $81 > 72$), proving~\eqref{eq:edgeworth-h3}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:hessian} (Gamma Stein Spherical Hessian)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hessian}]
+Differentiating $F(\theta) = \E|\cos\theta\, X_{\alpha,1} + \sin\theta\, X_{\alpha,2}|^p$ (justified for $p > 2$ by dominated convergence since $X_\alpha$ has finite moments of all orders) yields $F'(0) = p\,\E[\sgn(X_{\alpha,1})|X_{\alpha,1}|^{p-1} X_{\alpha,2}] = 0$ by independence and $\E[X_{\alpha,2}] = 0$, together with
+\[
+  F''(0) \;=\; p(p-1)\,\E\bigl[|X_{\alpha,1}|^{p-2} X_{\alpha,2}^2\bigr] - p\,\E|X_{\alpha,1}|^p
+  \;=\; p\Bigl((p-1)\E|X_\alpha|^{p-2} - \E|X_\alpha|^p\Bigr).
+\]
+Applying the standardized Gamma Stein identity $\E[X_\alpha h(X_\alpha)] = \E[(1 + X_\alpha/\sqrt{\alpha})h'(X_\alpha)]$ (the $\delta = 1$ case of Lemma~\ref{lem:stein-rec}, or directly by integration by parts against the density $f_\alpha(x) \propto (\alpha + \sqrt{\alpha}\,x)^{\alpha-1} e^{-\sqrt{\alpha}\,x}$ on $(-\sqrt{\alpha}, \infty)$) to $h(x) = \sgn(x)|x|^{p-1}$ (which is $C^1$ with $h'(x) = (p-1)|x|^{p-2}$ for all $p > 2$) yields
+\[
+  \E|X_\alpha|^p \;=\; (p-1)\E|X_\alpha|^{p-2} + \frac{p-1}{\sqrt{\alpha}}\,\E\bigl[\sgn(X_\alpha)|X_\alpha|^{p-1}\bigr],
+\]
+which rearranges immediately to $F''(0) = -\frac{p(p-1)}{\sqrt{\alpha}}\E[\sgn(X_\alpha)|X_\alpha|^{p-1}]$.
+
+It remains to prove $\E[\sgn(X_\alpha)|X_\alpha|^{p-1}] > 0$ for every $\alpha > 0$ and every $p > 2$. Fold the density around $0$:
+\[
+  \E\bigl[\sgn(X_\alpha)|X_\alpha|^{p-1}\bigr]
+  \;=\; \int_0^\infty y^{p-1}\bigl(f_\alpha(y) - f_\alpha(-y)\bigr)\,dy.
+\]
+For $y \ge \sqrt{\alpha}$, $f_\alpha(-y) = 0$ and $f_\alpha(y) > 0$. For $y \in (0, \sqrt{\alpha})$, let $z = y/\sqrt{\alpha} \in (0,1)$; then
+\[
+  \log\frac{f_\alpha(y)}{f_\alpha(-y)} \;=\; (\alpha - 1)\log\frac{1+z}{1-z} - 2\alpha z \;=:\; \psi_\alpha(z).
+\]
+Observe that $\psi_\alpha(0) = 0$ and $\psi_\alpha'(z) = \frac{2(\alpha-1)}{1-z^2} - 2\alpha = \frac{2(\alpha z^2 - 1)}{1 - z^2}$.
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item If $\alpha \le 1$, then $\psi_\alpha'(z) < 0$ on $(0,1)$, so $\psi_\alpha(z) < 0$ on $(0,1)$, i.e., $f_\alpha(y) - f_\alpha(-y) < 0$ on $(0, \sqrt{\alpha})$ and $> 0$ on $(\sqrt{\alpha}, \infty)$.
+\item If $\alpha > 1$, then $\psi_\alpha'(z)$ changes sign exactly once on $(0,1)$ (from negative to positive at $z = \alpha^{-1/2}$), with $\lim_{z\uparrow 1}\psi_\alpha(z) = +\infty$, so $f_\alpha(y) - f_\alpha(-y)$ changes sign exactly once on $(0, \infty)$ (from negative to positive at some $y_* \in (0, \sqrt{\alpha})$).
+\end{itemize}
+In both cases, there exists $y_* \in (0, \sqrt{\alpha}]$ such that $(y - y_*)(f_\alpha(y) - f_\alpha(-y)) \ge 0$ for all $y > 0$ (strictly positive on $(y_*, \infty)$). Because $\int_0^\infty y(f_\alpha(y) - f_\alpha(-y))\,dy = \E[X_\alpha] = 0$ and $p > 2$,
+\[
+  \E\bigl[\sgn(X_\alpha)|X_\alpha|^{p-1}\bigr]
+  \;=\; \int_0^\infty \bigl(y^{p-2} - y_*^{p-2}\bigr)\, y\bigl(f_\alpha(y) - f_\alpha(-y)\bigr)\,dy \;>\; 0,
+\]
+since $y \mapsto y^{p-2} - y_*^{p-2}$ has the exact same sign as $y - y_*$. This proves~\eqref{eq:hessian-formula}.
+\end{proof}
+
+\subsection{Open Problems}
+
+Two natural questions remain open for future work:
+\begin{openproblem}\label{op:small-alpha}
+Does $\E|S_\alpha(a)|^p \le \E|X_\alpha|^p$ hold for all $p \in (2, 4)$ in the ultra-heavy-tailed shape regime $0 < \alpha < 1/2$ as well? (Theorems~\ref{thm:main-ge4} and~\ref{thm:hessian} already establish global extremality for $p \ge 4$ and strict local maximality at $e_1$ for all $p > 2$ across the entire range $\alpha > 0$.)
+\end{openproblem}
+\begin{openproblem}\label{op:pure-analytic-2-4}
+Can the compact rectangle $[1/2, 128] \times [0, 1/2]$ in Theorem~\ref{thm:main-2-4} be replaced by a $100\%$ computer-free proof---for instance by proving $t \mapsto \E|Y_\alpha^*(t)|^p$ is nondecreasing on $[1/2, 1]$ for all $p \in [3, 4)$ via the Astroid Gamma--Gaussian envelope of Theorem~\ref{thm:astroid}?
+\end{openproblem}
+
+%=============================================================================
+\section{Reproducibility, Formal Verification, and Disclosure}\label{sec:repro}
+%=============================================================================
+
+All verification code, data artifacts, and Lean~4 proofs are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/upper-gamma-chaos-khintchine} (tag \texttt{v1.0.0}):
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item \texttt{src/certify\_c67\_cpp.cpp}: Zero-\texttt{libm} hardware \texttt{FE\_UPWARD} C++17 certifier producing \texttt{data/cert\_boxes.json} ($15{,}673$ exact dyadic boxes; SHA-256 prefix \texttt{0d6cb003cd42ba0c}, full digest archived in \texttt{data/cert\_c67\_unified.json}).
+\item \texttt{src/verify\_mpmath\_iv.py}: Independent $100$-bit \texttt{mpmath.iv} verifier and Dyson table generator producing \texttt{data/cert\_c67\_unified.json}.
+\item \texttt{src/verify\_zero\_float.py}: AST-audited pure-stdlib exact-$\Q$ zero-float verifier checking the 2D sweep-line tiling of \texttt{cert\_boxes.json}, $M(128) > 1/80$, $w_*$, and all rational bounds in Theorems~\ref{thm:main-ge4}--\ref{thm:astroid}.
+\item \texttt{lean/UpperGammaKhintchine.lean}: Standalone \texttt{Init}-only Lean~4.36.0 formalization ($15$ theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}).
+\item \texttt{tests/test\_verification.py}: End-to-end adversarial \texttt{pytest -W error} suite including gap injection, overlap injection, margin tampering, \texttt{nm -u} zero-\texttt{libm} audit, and Lean axiom audit.
+\end{itemize}
+
+\medskip\noindent\textbf{AI-Assistance Disclosure.}
+Computational exploration, code generation, Lean~4 formalization, and LaTeX drafting were conducted with the assistance of Google Antigravity autonomous research workflows under the direction of the author. All mathematical arguments, formal proofs, interval certificates, and cross-backend audits were independently verified through deterministic compilers and zero-float checkers.
+
+%=============================================================================
+\appendix
+\section{Summary of the Certified Dyadic Partition on $[1/2, 128] \times [0, 1/2]$}\label{app:partition}
+%=============================================================================
+
+Table~\ref{tab:partition} summarizes the $15{,}673$ exact dyadic boxes in \texttt{data/cert\_boxes.json} certified by Backend~A1 (zero-\texttt{libm} hardware \texttt{FE\_UPWARD} C++17), exact-$\Q$ sweep-line audited across all $1{,}063$ elementary $\alpha$-slabs by Backend~B (exact total area $255/4$, zero gaps, zero overlaps), and cross-checked in $100$-bit \texttt{mpmath.iv} by Backend~A2 ($773$ worst, corner, and stratified boxes; $\max|\mathrm{LB}_{\mathrm{mpmath}} - \mathrm{LB}_{\mathrm{C++}}| = 5.122 \times 10^{-8}$). Notably, on the Bartczak--Nayar--Zwara Question~6 band $\alpha \in [1/2, 3/4]$ (which contains $\alpha = 1/2$), the certified minimum raw lower bound is $+0.003154$, exceeding $c_0 = 1/500 = 0.002$ by more than $57\%$.
+
+\begin{table}[ht]
+\centering
+\caption{Per-band summary of the $15{,}673$-box exact dyadic partition covering $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$ ($t_0 = 11/8$, stopping threshold $\mathrm{lb}_{\mathrm{norm}} \ge 0.005$, theorem stability constant $c_0 = 1/500 = 0.002$).}\label{tab:partition}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\alpha$-band & Boxes & Max depth & $\max T$ & $\min \mathrm{lb}_{\mathrm{norm}}$ & $\min \mathrm{lb}_{\mathrm{raw}}$ \\
+\midrule
+$[0.50,\; 0.75]$ & $1{,}661$ & $11$ & $2048.0$ & $+0.005001$ & $+0.003154$ \\
+$[0.75,\; 1.00]$ & $523$ & $8$ & $256.0$ & $+0.005005$ & $+0.002505$ \\
+$[1.00,\; 2.00]$ & $1{,}532$ & $8$ & $64.0$ & $+0.005001$ & $+0.002657$ \\
+$[2.00,\; 4.00]$ & $2{,}101$ & $9$ & $12.0$ & $+0.005003$ & $+0.002507$ \\
+$[4.00,\; 8.00]$ & $2{,}673$ & $10$ & $12.0$ & $+0.005001$ & $+0.002804$ \\
+$[8.00,\; 16.00]$ & $3{,}140$ & $11$ & $7.0$ & $+0.005007$ & $+0.002582$ \\
+$[16.00,\; 32.00]$ & $2{,}379$ & $11$ & $5.5$ & $+0.005003$ & $+0.002513$ \\
+$[32.00,\; 64.00]$ & $1{,}453$ & $10$ & $4.5$ & $+0.005023$ & $+0.002518$ \\
+$[64.00,\; 128.00]$ & $211$ & $8$ & $4.5$ & $+0.005001$ & $+0.002501$ \\
+\midrule
+\textbf{Total / Global min} & $\mathbf{15{,}673}$ & $\mathbf{11}$ & $\mathbf{2048.0}$ & $\mathbf{+0.005001}$ & $\mathbf{+0.002501 > 0.002}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\begin{thebibliography}{99}\small
+
+\bibitem{BNZ2021}
+M.~Bartczak, P.~Nayar, and S.~Zwara,
+\emph{Sharp variance--entropy comparison for nonnegative Gaussian quadratic forms},
+IEEE Trans.\ Inform.\ Theory \textbf{67} (2021), no.~12, 7740--7751.
+
+\bibitem{CST2023}
+G.~Chasapis, S.~Singh, and T.~Tkocz,
+\emph{Entropies of sums of independent Gamma random variables},
+J.\ Theoret.\ Probab.\ \textbf{36} (2023), no.~2, 1227--1242.
+
+\bibitem{Dyson1962}
+F.~J.~Dyson,
+\emph{The threefold way.\ Algebraic structure of symmetry groups and ensembles in quantum mechanics},
+J.\ Math.\ Phys.\ \textbf{3} (1962), 1199--1215.
+
+\bibitem{Forrester2024}
+P.~J.~Forrester,
+\emph{Stein's method for the difference of two independent gamma random variables},
+Statist.\ Probab.\ Lett.\ \textbf{210} (2024), 110113.
+
+\bibitem{Gaunt2014}
+R.~E.~Gaunt,
+\emph{Variance--Gamma approximation via Stein's method},
+Electron.\ J.\ Probab.\ \textbf{19} (2014), paper no.~38, 33~pp.
+
+\bibitem{Haagerup1981}
+U.~Haagerup,
+\emph{The best constants in the Khintchine inequality},
+Studia Math.\ \textbf{70} (1981), no.~3, 231--283.
+
+\bibitem{HansonWright1971}
+D.~L.~Hanson and F.~T.~Wright,
+\emph{A bound on tail probabilities for quadratic forms in independent random variables},
+Ann.\ Math.\ Statist.\ \textbf{42} (1971), no.~3, 1079--1083.
+
+\bibitem{Latala2006}
+R.~Lata\l{}a,
+\emph{Estimates of moments and tails of Gaussian chaoses},
+Ann.\ Probab.\ \textbf{34} (2006), no.~6, 2315--2331.
+
+\bibitem{NazarovPodkorytov2000}
+F.~Nazarov and A.~Podkorytov,
+\emph{Ball, Haagerup, and distribution functions},
+in \emph{Complex Analysis, Operators, and Related Topics}, Oper.\ Theory Adv.\ Appl.\ \textbf{113}, Birkh\"auser, Basel, 2000, pp.~247--267.
+
+\bibitem{Pang2026}
+Z.~Pang,
+\emph{Sharp $L_p$ moment inequalities for centered Gaussian quadratic forms},
+preprint, \texttt{arXiv:2609.05914} (5 September 2026).
+
+\bibitem{SSV2012}
+R.~L.~Schilling, R.~Song, and Z.~Vondra\v{c}ek,
+\emph{Bernstein Functions: Theory and Applications}, 2nd ed.,
+De Gruyter Stud.\ Math.\ \textbf{37}, De Gruyter, Berlin, 2012.
+
+\bibitem{Szarek1976}
+S.~J.~Szarek,
+\emph{On the best constants in the Khinchin inequality},
+Studia Math.\ \textbf{58} (1976), no.~2, 197--208.
+
+\bibitem{Whittle1960}
+P.~Whittle,
+\emph{Bounds for the moments of linear and quadratic forms in independent variables},
+Theory Probab.\ Appl.\ \textbf{5} (1960), no.~3, 302--305.
+
+\end{thebibliography}
+
+\end{document}

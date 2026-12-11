@@ -1,0 +1,7 @@
+certify_c67_cpp
+__pycache__/
+.pytest_cache/
+*.aux
+*.log
+*.out
+

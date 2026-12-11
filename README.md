@@ -13,9 +13,9 @@ This repository contains the complete, reproducible multi-backend verification s
 
 1. **Backend A1 (`src/certify_c67_cpp.cpp`) — Zero-`libm` Hardware `FE_UPWARD` C++17 Certifier:**
    - Self-contained IEEE-754-2008 directed-rounding (`FE_UPWARD`) interval arithmetic using only hardware `+`, `-`, `*`, `/`, `sqrt` (verified `ZERO_LIBM_VERIFIED` via `nm -u`).
-   - Certifies the entire compact dyadic rectangle $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$ via $15{,}673$ exact dyadic boxes (`data/cert_boxes.json`) with global minimum normalized bound $+0.00500064$ and raw bound $+0.00250068 > c_0 = 1/500 = 0.002$.
+   - Certifies the entire compact dyadic rectangle $(\alpha, x) \in [1/2, 128] \times [0, 1/2]$ via $15{,}674$ exact dyadic boxes (`data/cert_boxes.json`) with global minimum normalized bound $+0.00500064$ and raw bound $+0.00250068 > c_0 = 1/500 = 0.002$.
 2. **Backend A2 (`src/verify_mpmath_iv.py`) — 100-bit Outward-Rounded `mpmath.iv` Replay & Dyson Table:**
-   - Independently replays $773$ worst, corner, and stratified boxes from `data/cert_boxes.json` ($\max|\mathrm{LB}_{\mathrm{mpmath}} - \mathrm{LB}_{\mathrm{C++}}| = 5.122 \times 10^{-8}$), verifies the large-$\alpha$ closed-form bound $M(128) = 0.012506317\ldots > 1/80$, and generates 20-digit Dyson moments and stability prefactors (`data/cert_c67_unified.json`).
+   - Independently replays $774$ worst, corner, and stratified boxes from `data/cert_boxes.json` ($\max|\mathrm{LB}_{\mathrm{mpmath}} - \mathrm{LB}_{\mathrm{C++}}| = 5.122 \times 10^{-8}$), verifies the large-$\alpha$ closed-form bound $M(128) = 0.012506317\ldots > 1/80$, and generates 20-digit Dyson moments and stability prefactors (`data/cert_c67_unified.json`).
 3. **Backend B (`src/verify_zero_float.py`) — Pure-Stdlib Exact-$\mathbb{Q}$ Zero-Float Verifier:**
    - AST-audited `(0, 0, 0, 0)` (zero `float`, zero `math`/`numpy`/`mpmath`/`scipy`).
    - Runs an exact-$\mathbb{Q}$ 2D sweep-line across all $1{,}063$ elementary $\alpha$-slabs of `data/cert_boxes.json` (exact area $255/4$, zero gaps, zero overlaps, all margins $\ge 1/400 > 1/500$) and verifies $M(128) > 1/80$, $w_* \in [1.51499460603, 1.51499460605]$, and all rational bounds in Theorems 1.2–1.5.

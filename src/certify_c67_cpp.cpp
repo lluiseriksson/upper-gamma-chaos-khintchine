@@ -401,7 +401,7 @@ double alpha_norm_div_xt4_lb(Iv al_iv, Iv x_iv, Iv t_iv, const Iv* th1_override 
 
     // Normalized upper bound Bn_ub on alpha * (c_bar - cos(th1)) / (x * (1 - x) * t^4):
     double Bn_ub = 0.0;
-    if (!th1_override && add_up(phi_lo_iv.lo, phi_hi_iv.hi) <= TWO_PI_IV.lo && phi_lo_iv.lo <= PI_IV.lo) {
+    if (!th1_override && add_up(phi_lo_iv.hi, phi_hi_iv.hi) <= TWO_PI_IV.lo && phi_lo_iv.hi <= PI_IV.lo) {
         double u_half_lo = mul_dn(0.5, add_dn(th1.lo, phi_lo_iv.lo));
         double u_half_hi = mul_up(0.5, add_up(th1.hi, phi_lo_iv.hi));
         double sinc_ub = 1.0;

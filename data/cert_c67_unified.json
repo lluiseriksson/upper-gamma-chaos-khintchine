@@ -41,15 +41,15 @@
     ]
   },
   "compact_rectangle_cpp": {
-    "n_boxes": 15673,
+    "n_boxes": 15674,
     "min_lb_norm": 0.0050006413631086336,
     "min_lb_raw": 0.0025006866991606367,
-    "wall_time_s": 30.5663,
-    "sha256": "0d6cb003cd42ba0c8cca6b52ccadebf8923f12cad47dd9c0676d11d47bd4415c"
+    "wall_time_s": 12.5471,
+    "sha256": "bb17fd73575df95e954c7187a872293b0a820897da40670dd87b8b4837fa5396"
   },
   "compact_rectangle_mpmath_replay": {
     "mode": "audit",
-    "n_replayed": 773,
+    "n_replayed": 774,
     "min_lb_norm_mpmath": 0.005000641555331758,
     "min_lb_raw_mpmath": 0.0025006916659181537,
     "max_abs_diff_mpmath_vs_cpp": 5.122308642524498e-08,
@@ -167,5 +167,5 @@
       }
     }
   ],
-  "wall_time_s": 207.145
+  "wall_time_s": 100.488
 }

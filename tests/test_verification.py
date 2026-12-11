@@ -50,7 +50,7 @@ def test_backend_b_exact_q_tiling_of_compact_rectangle() -> None:
     boxes_path = ROOT / "data" / "cert_boxes.json"
     assert boxes_path.exists()
     res = vzf.verify_exact_q_tiling(boxes_path)
-    assert res["n_boxes"] == 15673
+    assert res["n_boxes"] == 15674
     assert res["exact_area"] == "255/4"
     assert res["zero_gaps_zero_overlaps_exact_q"] is True
     assert res["min_lb_norm_ge_0_005"] is True

@@ -160,7 +160,7 @@ def alpha_norm_div_xt4_lb(al_iv, x_iv, t_iv, th1_override=None):
     u_right = mp.iv.mpf([min(th1.a, phi_hi_iv.a), phi_hi_iv.b])
 
     two_pi = 2 * mp.iv.pi
-    if th1_override is None and (mp.iv.mpf(phi_lo_iv.a) + mp.iv.mpf(phi_hi_iv.b)).b <= two_pi.a and phi_lo_iv.a <= mp.iv.pi.a:
+    if th1_override is None and (mp.iv.mpf(phi_lo_iv.b) + mp.iv.mpf(phi_hi_iv.b)).b <= two_pi.a and phi_lo_iv.b <= mp.iv.pi.a:
         u_half_lo = ((mp.iv.mpf(th1.a) + mp.iv.mpf(phi_lo_iv.a)) / 2).a
         u_half_hi = ((mp.iv.mpf(th1.b) + mp.iv.mpf(phi_lo_iv.b)) / 2).b
         sinc_ub = mp.mpf(1)

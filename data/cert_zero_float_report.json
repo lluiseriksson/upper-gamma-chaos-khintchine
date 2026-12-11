@@ -35,8 +35,8 @@
   },
   "compact_rectangle_tiling_exact_q": {
     "boxes_path": "/srv/work/pc-main/c67-upper-gamma-khintchine/data/cert_boxes.json",
-    "boxes_sha256": "0d6cb003cd42ba0c8cca6b52ccadebf8923f12cad47dd9c0676d11d47bd4415c",
-    "n_boxes": 15673,
+    "boxes_sha256": "bb17fd73575df95e954c7187a872293b0a820897da40670dd87b8b4837fa5396",
+    "n_boxes": 15674,
     "n_alpha_slabs": 1063,
     "exact_area": "255/4",
     "expected_area": "255/4",

@@ -27,7 +27,7 @@ jobs:
 
       - name: Compile C++17 certifier and audit ZERO libm transcendental symbols
         run: |
-          g++ -O3 -std=c++17 -frounding-math -fno-fast-math -fopenmp src/certify_c67_cpp.cpp -o certify_c67_cpp
+          g++ -O3 -std=c++17 -frounding-math -fno-fast-math -fno-math-errno -fopenmp src/certify_c67_cpp.cpp -o certify_c67_cpp
           if nm -u certify_c67_cpp | grep -wE "exp|log|sin|cos|tan|atan|pow|sqrt|lgamma|tgamma"; then
             echo "ERROR: external libm transcendental symbols found"
             exit 1

@@ -95,7 +95,7 @@ def test_backend_a1_zero_libm_binary_audit() -> None:
         # Compile cleanly in place if running in fresh CI checkout
         subprocess.run(
             [
-                "g++", "-O3", "-std=c++17", "-frounding-math", "-fno-fast-math",
+                "g++", "-O3", "-std=c++17", "-frounding-math", "-fno-fast-math", "-fno-math-errno",
                 "-fopenmp", str(ROOT / "src" / "certify_c67_cpp.cpp"), "-o", str(binary),
             ],
             check=True,
